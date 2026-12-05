@@ -1,2 +1,5 @@
 *.pbix filter=lfs diff=lfs merge=lfs -text
 *.bak filter=lfs diff=lfs merge=lfs -text
+
+# SSIS flat file source expects Windows line endings
+data/raw/*.csv text eol=crlf

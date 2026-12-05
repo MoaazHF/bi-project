@@ -26,12 +26,14 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">DESKTOP-IHITQLV</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAr3zu59bEBkCJx3eIOVy6sAAAAAACAAAAAAAQZgAAAAEAACAAAAB1nus9/YLwh6AslY1imrfdIf0HX8o7qM1M7er7tf9GlgAAAAAOgAAAAAIAACAAAADmvlo5SGJ+5ytDmH/B8l5K3D4rCGo5xclo5t/ESC8S3ZAAAABOAYDYrZO7shIxn9plaOiEQozwqZRqXOFvZfJPAkvxgOCUhcc3M+H8vGt+rsRACl4PQl+zuBKvX47R3p6nd5RC5k3GsFQtSQ/2vSYoFKOYclqQeky1O3n2eU4iosl6BbFyxPQ3o95OwzHu3b/ReiP5MazIDRxAPAT+itGOYh1iBsDOpq1b7KMg127UdoJ9nrlAAAAAfllE1FVdOdjBtYu4hy9oxe+ZH4b13UF/VJYZTWqTQtqv0jFxkTmIRTAPX2u7ktYSqmaT33Fnk43P199PMaUvrA==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAy4dDw3VWJ0GaeMgW4VBNdgAAAAACAAAAAAAQZgAAAAEAACAAAADqQUug+q+uu9L41flMLCGG+eDFWm+s6LbTKdwE9cPoEwAAAAAOgAAAAAIAACAAAAATrvJxbBLHgOqRMcKuYVnxK/cOBJEWANo8M2KkutxN35AAAACAhljS++L0bIv437k21U193rrmwOCapBBxryclr4b2h+LCC4qnq5JDQ9fT+tbQbyXtafQBIFBXKKpiSonnmKqP1/DNhFyzHcaRZ0PFI3QjzEaHtfemH4FyVQrKIs8RFfVDlEnNmCBYKeyFMObhpvjWKCKo7/G1V/+PstuIDdYV+OA63A6T+SNRPDeESf7BoedAAAAAWRmlxjSrzElc6ai9fuFdm6ctqbcMKmcnkj+mfaRd1WAKdr+ExMY4VXJ9RRFmbEdR4o6avChQ2mBaHyz/FCuTFA==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
           <SSIS:Package SSIS:Name="Load_Staging.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="Load_Dimensions.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="Load_Facts.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="Load_Forecast.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="DepositDW.conmgr" />
@@ -64,7 +66,7 @@
                 <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="Value">Data Source=localhost\SQLEXPRESS;Initial Catalog=DepositDW;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-DepositDW_ETL-{B82150C3-4446-4040-87CC-F2045AAF78D4}localhost\SQLEXPRESS;Trust Server Certificate=True;</SSIS:Property>
+                <SSIS:Property SSIS:Name="Value">Data Source=localhost;Initial Catalog=DepositDW;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-DepositDW_ETL-{B82150C3-4446-4040-87CC-F2045AAF78D4}localhost\SQLEXPRESS;Trust Server Certificate=True;</SSIS:Property>
                 <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
               </SSIS:Properties>
             </SSIS:Parameter>
@@ -168,7 +170,7 @@
                 <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="Value">localhost\SQLEXPRESS</SSIS:Property>
+                <SSIS:Property SSIS:Name="Value">localhost</SSIS:Property>
                 <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
               </SSIS:Properties>
             </SSIS:Parameter>
@@ -194,10 +196,10 @@
                 <SSIS:Property SSIS:Name="Name">Load_Staging</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">17</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">21</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{A4BC20EC-DA2D-4194-BA38-81FA9B93D68E}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{10F18974-7D15-40F9-8488-AB64E5282CF3}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -230,7 +232,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.16.0;Data Source=D:\bi-project\data\raw\laucnty25.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=NO";</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">Provider=Microsoft.ACE.OLEDB.16.0;Data Source=E:\Career\Collage\3\First Term\Business Intelligent\bi-project\data\raw\laucnty25.xlsx;Extended Properties="EXCEL 12.0 XML;HDR=NO";</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -303,7 +305,7 @@
                     <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                     <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                    <SSIS:Property SSIS:Name="Value">D:\bi-project\data\raw\laucnty25.xlsx</SSIS:Property>
+                    <SSIS:Property SSIS:Name="Value">E:\Career\Collage\3\First Term\Business Intelligent\bi-project\data\raw\laucnty25.xlsx</SSIS:Property>
                     <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
                   </SSIS:Properties>
                 </SSIS:Parameter>
@@ -509,10 +511,44 @@
                 <SSIS:Property SSIS:Name="Name">Package1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">7</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">13</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{B47A2C0F-2827-4B65-904D-B6094B376A2C}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{5B96F284-BE43-4B1A-B08E-DF8AC6861461}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="Load_Facts.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{B03DA359-DE16-4815-B824-8FC410655A42}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">Load_Facts</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">2</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{9FCFFBE8-F054-4810-8CE2-8905FD295548}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="Load_Forecast.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{4E965F3F-53B4-4276-800B-241542F53E39}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">Load_Forecast</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{C98647F0-4375-4AE3-839C-C1A4162CF9C5}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>

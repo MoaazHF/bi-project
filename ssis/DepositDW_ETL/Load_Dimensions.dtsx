@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
-  DTS:VersionBuild="7"
-  DTS:VersionGUID="{B47A2C0F-2827-4B65-904D-B6094B376A2C}">
+  DTS:VersionBuild="13"
+  DTS:VersionGUID="{5B96F284-BE43-4B1A-B08E-DF8AC6861461}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -123,6 +123,13 @@
                       cachedName="BankClass"
                       externalMetadataColumnId="Package\DFT - Load DImBank\DST - DimBank.Inputs[OLE DB Destination Input].ExternalColumns[BankClass]"
                       lineageId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].Columns[BankClass]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DImBank\DST - DimBank.Inputs[OLE DB Destination Input].Columns[SizeBand]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="SizeBand"
+                      externalMetadataColumnId="Package\DFT - Load DImBank\DST - DimBank.Inputs[OLE DB Destination Input].ExternalColumns[SizeBand]"
+                      lineageId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].Columns[SizeBand]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -207,14 +214,17 @@
         TRY_CAST(TRIM(CERT) AS INT) AS CERT,
         TRIM(NAMEFULL) AS BankName,
         TRIM(BKCLASS) AS BankClass,
-        ROW_NUMBER() OVER (
-            PARTITION BY TRIM(CERT)
-            ORDER BY TRY_CAST(TRIM([YEAR]) AS INT) DESC
-        ) AS rn
+        TRY_CAST(TRIM(ASSET) AS BIGINT) AS Asset,
+        ROW_NUMBER() OVER (PARTITION BY TRIM(CERT) ORDER BY TRY_CAST(TRIM([YEAR]) AS INT) DESC) AS rn
     FROM dbo.stg_sod
     WHERE TRY_CAST(TRIM(CERT) AS INT) IS NOT NULL
 )
-SELECT CERT, BankName, BankClass
+SELECT CERT, BankName, BankClass,
+       CASE WHEN Asset &lt; 1000000   THEN N'Under $1B'
+            WHEN Asset &lt; 10000000  THEN N'$1B-10B'
+            WHEN Asset &lt; 100000000 THEN N'$10B-100B'
+            ELSE N'Over $100B' END AS SizeBand
+
 FROM LatestBank
 WHERE rn = 1;</property>
                 <property
@@ -281,6 +291,16 @@ WHERE rn = 1;</property>
                       lineageId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].Columns[BankClass]"
                       name="BankClass"
                       truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].Columns[SizeBand]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].ExternalColumns[SizeBand]"
+                      length="50"
+                      lineageId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].Columns[SizeBand]"
+                      name="SizeBand"
+                      truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -298,6 +318,11 @@ WHERE rn = 1;</property>
                       dataType="wstr"
                       length="50"
                       name="BankClass" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].ExternalColumns[SizeBand]"
+                      dataType="wstr"
+                      length="10"
+                      name="SizeBand" />
                   </externalMetadataColumns>
                 </output>
                 <output
@@ -322,6 +347,12 @@ WHERE rn = 1;</property>
                       length="50"
                       lineageId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Error Output].Columns[BankClass]"
                       name="BankClass" />
+                    <outputColumn
+                      refId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Error Output].Columns[SizeBand]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Error Output].Columns[SizeBand]"
+                      name="SizeBand" />
                     <outputColumn
                       refId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
@@ -472,6 +503,43 @@ WHERE rn = 1;</property>
                       cachedName="CountyFIPS"
                       externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CountyFIPS]"
                       lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[CountyFIPS]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Zip]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Zip"
+                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Zip]"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[Zip]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Latitude]"
+                      cachedDataType="numeric"
+                      cachedName="Latitude"
+                      cachedPrecision="9"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Latitude]"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[Latitude]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Longitude]"
+                      cachedDataType="numeric"
+                      cachedName="Longitude"
+                      cachedPrecision="9"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Longitude]"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[Longitude]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ServiceType]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ServiceType"
+                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ServiceType]"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[ServiceType]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[EstablishedDate]"
+                      cachedDataType="dbDate"
+                      cachedName="EstablishedDate"
+                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[EstablishedDate]"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[EstablishedDate]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -590,17 +658,18 @@ WHERE rn = 1;</property>
         TRY_CAST(TRIM(UNINUMBR) AS INT) AS UNINUMBR,
         TRIM(NAMEBR) AS BranchName,
         TRIM(CITYBR) AS City,
-        CAST(TRIM(STALPBR) AS VARCHAR(2)) AS State,
-        CAST(RIGHT('00000' + TRIM(ZIPBR), 5) AS VARCHAR(10)) AS ZipCode,
-        CAST(RIGHT('00000' + TRIM(STCNTYBR), 5) AS VARCHAR(5)) AS CountyFIPS,
-        ROW_NUMBER() OVER (
-            PARTITION BY TRIM(UNINUMBR)
-            ORDER BY TRY_CAST(TRIM([YEAR]) AS INT) DESC
-        ) AS rn
+        CAST(TRIM(STALPBR) AS CHAR(2)) AS State,
+        CAST(RIGHT('00000' + TRIM(ZIPBR), 5) AS VARCHAR(10)) AS Zip,
+        CAST(RIGHT('00000' + TRIM(STCNTYBR), 5) AS CHAR(5)) AS CountyFIPS,
+        TRY_CAST(TRIM(SIMS_Latititude) AS DECIMAL(9,6)) AS Latitude,
+        TRY_CAST(TRIM(SIMS_Longitude)  AS DECIMAL(9,6)) AS Longitude,
+        CASE WHEN TRY_CAST(TRIM(BRSERTYP) AS INT) &lt;= 13 THEN N'Full Service' ELSE N'Limited Service' END AS ServiceType,
+        TRY_CONVERT(DATE, TRIM(SIMS_EstablishedDate), 101) AS EstablishedDate,
+        ROW_NUMBER() OVER (PARTITION BY TRIM(UNINUMBR) ORDER BY TRY_CAST(TRIM([YEAR]) AS INT) DESC) AS rn
     FROM dbo.stg_sod
     WHERE TRY_CAST(TRIM(UNINUMBR) AS INT) IS NOT NULL
 )
-SELECT UNINUMBR, BranchName, City, State, ZipCode, CountyFIPS
+SELECT UNINUMBR, BranchName, City, State, Zip, CountyFIPS, Latitude, Longitude, ServiceType, EstablishedDate
 FROM LatestBranch
 WHERE rn = 1;</property>
                 <property
@@ -679,17 +748,6 @@ WHERE rn = 1;</property>
                       name="State"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[ZipCode]"
-                      codePage="1252"
-                      dataType="str"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ZipCode]"
-                      length="10"
-                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[ZipCode]"
-                      name="ZipCode"
-                      truncationRowDisposition="FailComponent" />
-                    <outputColumn
                       refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[CountyFIPS]"
                       codePage="1252"
                       dataType="str"
@@ -699,6 +757,58 @@ WHERE rn = 1;</property>
                       length="5"
                       lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[CountyFIPS]"
                       name="CountyFIPS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[Zip]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Zip]"
+                      length="10"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[Zip]"
+                      name="Zip"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[Latitude]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Latitude]"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[Latitude]"
+                      name="Latitude"
+                      precision="9"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[Longitude]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Longitude]"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[Longitude]"
+                      name="Longitude"
+                      precision="9"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[ServiceType]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ServiceType]"
+                      length="50"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[ServiceType]"
+                      name="ServiceType"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[EstablishedDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[EstablishedDate]"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[EstablishedDate]"
+                      name="EstablishedDate"
                       truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
@@ -724,17 +834,38 @@ WHERE rn = 1;</property>
                       length="2"
                       name="State" />
                     <externalMetadataColumn
-                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ZipCode]"
-                      codePage="1252"
-                      dataType="str"
-                      length="10"
-                      name="ZipCode" />
-                    <externalMetadataColumn
                       refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CountyFIPS]"
                       codePage="1252"
                       dataType="str"
                       length="5"
                       name="CountyFIPS" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Zip]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Zip" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Latitude]"
+                      dataType="numeric"
+                      name="Latitude"
+                      precision="9"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Longitude]"
+                      dataType="numeric"
+                      name="Longitude"
+                      precision="9"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ServiceType]"
+                      dataType="wstr"
+                      length="15"
+                      name="ServiceType" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[EstablishedDate]"
+                      dataType="dbDate"
+                      name="EstablishedDate" />
                   </externalMetadataColumns>
                 </output>
                 <output
@@ -767,12 +898,12 @@ WHERE rn = 1;</property>
                       lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[State]"
                       name="State" />
                     <outputColumn
-                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ZipCode]"
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Zip]"
                       codePage="1252"
                       dataType="str"
                       length="10"
-                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ZipCode]"
-                      name="ZipCode" />
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Zip]"
+                      name="Zip" />
                     <outputColumn
                       refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CountyFIPS]"
                       codePage="1252"
@@ -780,6 +911,31 @@ WHERE rn = 1;</property>
                       length="5"
                       lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CountyFIPS]"
                       name="CountyFIPS" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Latitude]"
+                      dataType="numeric"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Latitude]"
+                      name="Latitude"
+                      precision="9"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Longitude]"
+                      dataType="numeric"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Longitude]"
+                      name="Longitude"
+                      precision="9"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ServiceType]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ServiceType]"
+                      name="ServiceType" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[EstablishedDate]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[EstablishedDate]"
+                      name="EstablishedDate" />
                     <outputColumn
                       refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
@@ -2006,43 +2162,43 @@ WHERE rn = 1;</property>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="184.8,41.6"
-          Id="Package\DFT - Load DimCounty"
-          TopLeft="56.6666635705366,32.0666664436791" />
-        <NodeLayout
-          Size="176,41.6"
+          Size="183,42"
           Id="Package\DFT - Load DImBank"
           TopLeft="250.833319628405,138.666665702396" />
         <NodeLayout
-          Size="184.8,41.6"
+          Size="192,42"
           Id="Package\DFT - Load DimBranch"
           TopLeft="381.66664581332,254.799998228153" />
+        <NodeLayout
+          Size="185,42"
+          Id="Package\DFT - Load DimCounty"
+          TopLeft="50.6666635705366,31.0666664436791" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="149.066663570537,73.6666664436791">
+          TopLeft="143.166663570537,73.0666664436791">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="189.766656057868,64.9999992587169"
+              EndConnector="199.166656057868,65.5999992587169"
               Start="0,0"
-              End="189.766656057868,57.4999992587169">
+              End="199.166656057868,58.0999992587169">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,28.4999996293584" />
+                    End="0,28.7999996293584" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,28.4999996293584"
-                    Point2="0,32.4999996293584"
-                    Point3="4,32.4999996293584" />
+                    Point1="0,28.7999996293584"
+                    Point2="0,32.7999996293584"
+                    Point3="4,32.7999996293584" />
                   <mssgle:LineSegment
-                    End="185.766656057868,32.4999996293584" />
+                    End="195.166656057868,32.7999996293584" />
                   <mssgle:CubicBezierSegment
-                    Point1="185.766656057868,32.4999996293584"
-                    Point2="189.766656057868,32.4999996293584"
-                    Point3="189.766656057868,36.4999996293584" />
+                    Point1="195.166656057868,32.7999996293584"
+                    Point2="199.166656057868,32.7999996293584"
+                    Point3="199.166656057868,36.7999996293584" />
                   <mssgle:LineSegment
-                    End="189.766656057868,57.4999992587169" />
+                    End="199.166656057868,58.0999992587169" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -2053,30 +2209,30 @@ WHERE rn = 1;</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="338.833319628405,180.266665702396">
+          TopLeft="342.333319628405,180.666665702396">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="135.233326184915,74.5333325257567"
+              EndConnector="135.333326184915,74.133332525757"
               Start="0,0"
-              End="135.233326184915,67.0333325257567">
+              End="135.333326184915,66.633332525757">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,33.2666662628784" />
+                    End="0,33.0666662628785" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,33.2666662628784"
-                    Point2="0,37.2666662628784"
-                    Point3="4,37.2666662628784" />
+                    Point1="0,33.0666662628785"
+                    Point2="0,37.0666662628785"
+                    Point3="4,37.0666662628785" />
                   <mssgle:LineSegment
-                    End="131.233326184915,37.2666662628784" />
+                    End="131.333326184915,37.0666662628785" />
                   <mssgle:CubicBezierSegment
-                    Point1="131.233326184915,37.2666662628784"
-                    Point2="135.233326184915,37.2666662628784"
-                    Point3="135.233326184915,41.2666662628784" />
+                    Point1="131.333326184915,37.0666662628785"
+                    Point2="135.333326184915,37.0666662628785"
+                    Point3="135.333326184915,41.0666662628785" />
                   <mssgle:LineSegment
-                    End="135.233326184915,67.0333325257567" />
+                    End="135.333326184915,66.633332525757" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -2089,198 +2245,18 @@ WHERE rn = 1;</property>
     </LayoutInfo>
   </Package>
   <TaskHost
-    design-time-name="Package\DFT - Load DimCounty">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
-        <NodeLayout
-          Size="148,41.6"
-          Id="Package\DFT - Load DimCounty\SRC - stg_laus"
-          TopLeft="66.6666630241608,56.3333329415983" />
-        <NodeLayout
-          Size="184,41.6"
-          Id="Package\DFT - Load DimCounty\CS - Valid LAUS Rows"
-          TopLeft="60.8333300095466,143.866665666236" />
-        <EdgeLayout
-          Id="Package\DFT - Load DimCounty.Paths[OLE DB Source Output]"
-          TopLeft="140.666663024161,97.9333329415983">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="12.1666669853858,45.9333327246376"
-              Start="0,0"
-              End="12.1666669853858,38.4333327246376">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,18.9666663623188" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,18.9666663623188"
-                    Point2="0,22.9666663623188"
-                    Point3="4,22.9666663623188" />
-                  <mssgle:LineSegment
-                    End="8.16666698538583,22.9666663623188" />
-                  <mssgle:CubicBezierSegment
-                    Point1="8.16666698538583,22.9666663623188"
-                    Point2="12.1666669853858,22.9666663623188"
-                    Point3="12.1666669853858,26.9666663623188" />
-                  <mssgle:LineSegment
-                    End="12.1666669853858,38.4333327246376" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="136.8,41.6"
-          Id="Package\DFT - Load DimCounty\clean county"
-          TopLeft="74.9999959021808,254.799998228153" />
-        <EdgeLayout
-          Id="Package\DFT - Load DimCounty.Paths[ValidCounties]"
-          TopLeft="152.833330009547,185.466665666236">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-9.43333410736574,69.3333325619168"
-              Start="0,0"
-              End="-9.43333410736574,61.8333325619168">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,30.6666662809584" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,30.6666662809584"
-                    Point2="0,34.6666662809584"
-                    Point3="-4,34.6666662809584" />
-                  <mssgle:LineSegment
-                    End="-5.43333410736574,34.6666662809584" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-5.43333410736574,34.6666662809584"
-                    Point2="-9.43333410736574,34.6666662809584"
-                    Point3="-9.43333410736574,38.6666662809584" />
-                  <mssgle:LineSegment
-                    End="-9.43333410736574,61.8333325619168" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-35.2824287724329,39.6666662809584,61.1315234375,9.7490234375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="97.6,41.6"
-          Id="Package\DFT - Load DimCounty\Sort"
-          TopLeft="103.333327687449,338.333331097431" />
-        <EdgeLayout
-          Id="Package\DFT - Load DimCounty.Paths[Derived Column Output]"
-          TopLeft="143.399995902181,296.399998228153">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="8.73333178526835,41.933332869278"
-              Start="0,0"
-              End="8.73333178526835,34.433332869278">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,16.966666434639" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,16.966666434639"
-                    Point2="0,20.966666434639"
-                    Point3="4,20.966666434639" />
-                  <mssgle:LineSegment
-                    End="4.73333178526835,20.966666434639" />
-                  <mssgle:CubicBezierSegment
-                    Point1="4.73333178526835,20.966666434639"
-                    Point2="8.73333178526835,20.966666434639"
-                    Point3="8.73333178526835,24.966666434639" />
-                  <mssgle:LineSegment
-                    End="8.73333178526835,34.433332869278" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="171.2,41.6"
-          Id="Package\DFT - Load DimCounty\OLE DB Destination"
-          TopLeft="67.4999963119627,485.733331368632" />
-        <EdgeLayout
-          Id="Package\DFT - Load DimCounty.Paths[Sort Output]"
-          TopLeft="152.616661999706,379.933331097431">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,105.800000271201"
-              Start="0,0"
-              End="0,98.300000271201">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,98.300000271201" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT - Load DimCounty\SRC - stg_laus">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT - Load DimCounty\OLE DB Destination">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
     design-time-name="Package\DFT - Load DImBank">
     <LayoutInfo>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="151.2,41.6"
-          Id="Package\DFT - Load DImBank\SRC - DimBank"
-          TopLeft="291.999995648861,33.9999994933605" />
-        <NodeLayout
-          Size="150.4,41.6"
+          Size="150,42"
           Id="Package\DFT - Load DImBank\DST - DimBank"
           TopLeft="390.999994173646,115.999998271465" />
+        <NodeLayout
+          Size="151,42"
+          Id="Package\DFT - Load DImBank\SRC - DimBank"
+          TopLeft="291.999995648861,33.9999994933605" />
         <EdgeLayout
           Id="Package\DFT - Load DImBank.Paths[OLE DB Source Output]"
           TopLeft="367.599995648861,75.5999994933605">
@@ -2318,19 +2294,45 @@ WHERE rn = 1;</property>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load DImBank\DST - DimBank">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load DImBank\SRC - DimBank">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <TaskHost
     design-time-name="Package\DFT - Load DimBranch">
     <LayoutInfo>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="171.2,41.6"
-          Id="Package\DFT - Load DimBranch\OLE DB Destination"
-          TopLeft="366.999994531274,197.99999704957" />
-        <NodeLayout
-          Size="152,41.6"
+          Size="152,42"
           Id="Package\DFT - Load DimBranch\OLE DB Source"
           TopLeft="312.999995335937,84.9999987334013" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\DFT - Load DimBranch\OLE DB Destination"
+          TopLeft="366.999994531274,197.99999704957" />
         <EdgeLayout
           Id="Package\DFT - Load DimBranch.Paths[OLE DB Source Output]"
           TopLeft="388.999995335937,126.599998733401">
@@ -2369,32 +2371,6 @@ WHERE rn = 1;</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\DFT - Load DImBank\SRC - DimBank">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\DFT - Load DImBank\DST - DimBank">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\DFT - Load DimBranch\OLE DB Destination">
     <Properties>
       <Property>
@@ -2412,6 +2388,192 @@ WHERE rn = 1;</property>
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT - Load DimCounty">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="148,41.6"
+          Id="Package\DFT - Load DimCounty\SRC - stg_laus"
+          TopLeft="66.6666630241608,56.3333329415983" />
+        <NodeLayout
+          Size="97.6,41.6"
+          Id="Package\DFT - Load DimCounty\Sort"
+          TopLeft="103.333327687449,338.333331097431" />
+        <NodeLayout
+          Size="184,41.6"
+          Id="Package\DFT - Load DimCounty\CS - Valid LAUS Rows"
+          TopLeft="60.8333300095466,143.866665666236" />
+        <NodeLayout
+          Size="136.8,41.6"
+          Id="Package\DFT - Load DimCounty\clean county"
+          TopLeft="74.9999959021808,254.799998228153" />
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\DFT - Load DimCounty\OLE DB Destination"
+          TopLeft="67.4999963119627,485.733331368632" />
+        <EdgeLayout
+          Id="Package\DFT - Load DimCounty.Paths[ValidCounties]"
+          TopLeft="152.833330009547,185.466665666236">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-9.43333410736574,69.3333325619168"
+              Start="0,0"
+              End="-9.43333410736574,61.8333325619168">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.6666662809584" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,30.6666662809584"
+                    Point2="0,34.6666662809584"
+                    Point3="-4,34.6666662809584" />
+                  <mssgle:LineSegment
+                    End="-5.43333410736574,34.6666662809584" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-5.43333410736574,34.6666662809584"
+                    Point2="-9.43333410736574,34.6666662809584"
+                    Point3="-9.43333410736574,38.6666662809584" />
+                  <mssgle:LineSegment
+                    End="-9.43333410736574,61.8333325619168" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-35.2824287724329,39.6666662809584,61.1315234375,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load DimCounty.Paths[Sort Output]"
+          TopLeft="152.616661999706,379.933331097431">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,105.800000271201"
+              Start="0,0"
+              End="0,98.300000271201">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,98.300000271201" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load DimCounty.Paths[OLE DB Source Output]"
+          TopLeft="140.666663024161,97.9333329415983">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="12.1666669853858,45.9333327246376"
+              Start="0,0"
+              End="12.1666669853858,38.4333327246376">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.9666663623188" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,18.9666663623188"
+                    Point2="0,22.9666663623188"
+                    Point3="4,22.9666663623188" />
+                  <mssgle:LineSegment
+                    End="8.16666698538583,22.9666663623188" />
+                  <mssgle:CubicBezierSegment
+                    Point1="8.16666698538583,22.9666663623188"
+                    Point2="12.1666669853858,22.9666663623188"
+                    Point3="12.1666669853858,26.9666663623188" />
+                  <mssgle:LineSegment
+                    End="12.1666669853858,38.4333327246376" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Load DimCounty.Paths[Derived Column Output]"
+          TopLeft="143.399995902181,296.399998228153">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="8.73333178526835,41.933332869278"
+              Start="0,0"
+              End="8.73333178526835,34.433332869278">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.966666434639" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.966666434639"
+                    Point2="0,20.966666434639"
+                    Point3="4,20.966666434639" />
+                  <mssgle:LineSegment
+                    End="4.73333178526835,20.966666434639" />
+                  <mssgle:CubicBezierSegment
+                    Point1="4.73333178526835,20.966666434639"
+                    Point2="8.73333178526835,20.966666434639"
+                    Point3="8.73333178526835,24.966666434639" />
+                  <mssgle:LineSegment
+                    End="8.73333178526835,34.433332869278" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load DimCounty\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load DimCounty\SRC - stg_laus">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>

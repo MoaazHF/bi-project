@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Load_Staging"
   DTS:PackageType="5"
-  DTS:VersionBuild="17"
-  DTS:VersionGUID="{A4BC20EC-DA2D-4194-BA38-81FA9B93D68E}">
+  DTS:VersionBuild="21"
+  DTS:VersionGUID="{10F18974-7D15-40F9-8488-AB64E5282CF3}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -28,7 +28,7 @@
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="0"
           DTS:ConnectRetryInterval="0"
-          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.16.0;Data Source=D:\bi-project\data\raw\laucnty25.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=NO&quot;;" />
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.16.0;Data Source=E:\Career\Collage\3\First Term\Business Intelligent\bi-project\data\raw\laucnty25.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=NO&quot;;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
@@ -48,7 +48,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x0022_"
           DTS:CodePage="65001"
-          DTS:ConnectionString="D:\bi-project\data\raw\SOD_2022_p1.csv">
+          DTS:ConnectionString="E:\Career\Collage\3\First Term\Business Intelligent\bi-project\data\raw\SOD_2022_p1.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -792,7 +792,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="CurrentLAUSFile">
       <DTS:VariableValue
-        DTS:DataType="8">D:\bi-project\data\raw\laucnty25.xlsx</DTS:VariableValue>
+        DTS:DataType="8">E:\Career\Collage\3\First Term\Business Intelligent\bi-project\data\raw\laucnty25.xlsx</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -812,7 +812,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="CurrentSODFile">
       <DTS:VariableValue
-        DTS:DataType="8">D:\bi-project\data\raw\SOD_2022_p1.csv</DTS:VariableValue>
+        DTS:DataType="8">E:\Career\Collage\3\First Term\Business Intelligent\bi-project\data\raw\SOD_2022_p1.csv</DTS:VariableValue>
     </DTS:Variable>
   </DTS:Variables>
   <DTS:Executables>
@@ -831,7 +831,7 @@
         <DTS:ObjectData>
           <ForEachFileEnumeratorProperties>
             <FEFEProperty
-              Folder="D:\bi-project\data\raw" />
+              Folder="E:\Career\Collage\3\First Term\Business Intelligent\bi-project\data\raw" />
             <FEFEProperty
               FileSpec="laucnty*.xlsx" />
             <FEFEProperty
@@ -1357,7 +1357,7 @@
         <DTS:ObjectData>
           <ForEachFileEnumeratorProperties>
             <FEFEProperty
-              Folder="D:\bi-project\data\raw" />
+              Folder="E:\Career\Collage\3\First Term\Business Intelligent\bi-project\data\raw" />
             <FEFEProperty
               FileSpec="*.csv" />
             <FEFEProperty
@@ -3738,6 +3738,20 @@
                           cachedName="ZIPBR"
                           externalMetadataColumnId="Package\FELC - Loop SOD CSVs\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ZIPBR]"
                           lineageId="Package\FELC - Loop SOD CSVs\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[ZIPBR]" />
+                        <inputColumn
+                          refId="Package\FELC - Loop SOD CSVs\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SIMS_ESTABLISHED_DATE]"
+                          cachedDataType="wstr"
+                          cachedLength="255"
+                          cachedName="SIMS_ESTABLISHED_DATE"
+                          externalMetadataColumnId="Package\FELC - Loop SOD CSVs\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SIMS_EstablishedDate]"
+                          lineageId="Package\FELC - Loop SOD CSVs\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[SIMS_ESTABLISHED_DATE]" />
+                        <inputColumn
+                          refId="Package\FELC - Loop SOD CSVs\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SIMS_LATITUDE]"
+                          cachedDataType="wstr"
+                          cachedLength="255"
+                          cachedName="SIMS_LATITUDE"
+                          externalMetadataColumnId="Package\FELC - Loop SOD CSVs\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SIMS_Latititude]"
+                          lineageId="Package\FELC - Loop SOD CSVs\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[SIMS_LATITUDE]" />
                       </inputColumns>
                       <externalMetadataColumns
                         isUsed="True">
@@ -3874,8 +3888,8 @@
       <DTS:ForEachVariableMappings>
         <DTS:ForEachVariableMapping
           DTS:CreationName=""
-          DTS:DTSID="{088E0D21-6C3D-430D-B948-DFCE3852A4D0}"
-          DTS:ObjectName="{088E0D21-6C3D-430D-B948-DFCE3852A4D0}"
+          DTS:DTSID="{73629DC6-4283-4C70-AA96-59BA1BF8E811}"
+          DTS:ObjectName="{73629DC6-4283-4C70-AA96-59BA1BF8E811}"
           DTS:ValueIndex="0"
           DTS:VariableName="User::CurrentSODFile" />
       </DTS:ForEachVariableMappings>
@@ -3928,46 +3942,57 @@
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="180.8,41.6"
-          Id="Package\SQL Truncate Staging"
-          TopLeft="82.499995492399,90.1333327065574" />
+          Size="178,42"
+          Id="Package\FELC - Loop LAUS Excels\DFT - Load stg_laus"
+          TopLeft="30.4249800231318,10.9333314047918" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="321,166"
+          Size="321,209"
+          Id="Package\FELC - Loop LAUS Excels"
+          TopLeft="335.416648340309,223.166665114794" />
         <NodeLayout
-          Size="150.4,41.6"
+          Size="150,42"
           Id="Package\FELC - Loop SOD CSVs\Data Flow Task"
-          TopLeft="53.2249936825288,43.9499978529911" />
+          TopLeft="54.3361047936399,46.1722200752133" />
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="True"
           PanelSize="280,168"
-          Size="280,211.2"
+          Size="280,211"
           Id="Package\FELC - Loop SOD CSVs"
           TopLeft="40.624997780348,221.866665123834" />
+        <NodeLayout
+          Size="181,42"
+          Id="Package\SQL Truncate Staging"
+          TopLeft="82.499995492399,90.1333327065574" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="172.899995492399,131.733332706557">
+          TopLeft="172.999995492399,132.133332706557">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-37.6083310453843,90.1333324172763"
+              EndConnector="-37.7083310453843,89.7333324172766"
               Start="0,0"
-              End="-37.6083310453843,82.6333324172763">
+              End="-37.7083310453843,82.2333324172766">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,49.772726726216" />
+                    End="0,49.5340903625798" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,49.772726726216"
-                    Point2="0,53.772726726216"
-                    Point3="-4,53.772726726216" />
+                    Point1="0,49.5340903625798"
+                    Point2="0,53.5340903625798"
+                    Point3="-4,53.5340903625798" />
                   <mssgle:LineSegment
-                    End="-33.6083310453843,53.772726726216" />
+                    End="-33.7083310453843,53.5340903625798" />
                   <mssgle:CubicBezierSegment
-                    Point1="-33.6083310453843,53.772726726216"
-                    Point2="-37.6083310453843,53.772726726216"
-                    Point3="-37.6083310453843,57.772726726216" />
+                    Point1="-33.7083310453843,53.5340903625798"
+                    Point2="-37.7083310453843,53.5340903625798"
+                    Point3="-37.7083310453843,57.5340903625798" />
                   <mssgle:LineSegment
-                    End="-37.6083310453843,82.6333324172763" />
+                    End="-37.7083310453843,82.2333324172766" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3976,26 +4001,15 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="172,41.6"
-          Id="Package\FELC - Loop LAUS Excels\DFT - Load stg_laus"
-          TopLeft="30.4249800231318,10.9333314047918" />
-        <ContainerLayout
-          HeaderHeight="43"
-          IsExpanded="True"
-          PanelSize="320.8,165.6"
-          Size="320.8,208.8"
-          Id="Package\FELC - Loop LAUS Excels"
-          TopLeft="335.416648340309,223.166665114794" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
           TopLeft="225.958331113681,221.866665123834">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="269.858317226627,1.29999999095986"
+              EndConnector="269.958317226628,1.29999999096003"
               Start="0,0"
-              End="269.858317226627,-6.20000000904014">
+              End="269.958317226628,-6.20000000903997">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
@@ -4006,13 +4020,13 @@
                     Point2="0,-22.5"
                     Point3="4,-22.5" />
                   <mssgle:LineSegment
-                    End="265.858317226627,-22.5" />
+                    End="265.958317226628,-22.5" />
                   <mssgle:CubicBezierSegment
-                    Point1="265.858317226627,-22.5"
-                    Point2="269.858317226627,-22.5"
-                    Point3="269.858317226627,-18.5" />
+                    Point1="265.958317226628,-22.5"
+                    Point2="269.958317226628,-22.5"
+                    Point3="269.958317226628,-18.5" />
                   <mssgle:LineSegment
-                    End="269.858317226627,-6.20000000904014" />
+                    End="269.958317226628,-6.20000000903997" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -4028,13 +4042,13 @@
     design-time-name="Package\FELC - Loop LAUS Excels\DFT - Load stg_laus">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="140,41.6"
+          Size="140,42"
           Id="Package\FELC - Loop LAUS Excels\DFT - Load stg_laus\Excel Source"
           TopLeft="268.333318672247,177.666665431195" />
         <NodeLayout
-          Size="171.2,41.6"
+          Size="171,42"
           Id="Package\FELC - Loop LAUS Excels\DFT - Load stg_laus\OLE DB Destination"
           TopLeft="414.166644037599,282.533331368632" />
         <EdgeLayout
@@ -4068,7 +4082,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -4106,13 +4122,13 @@
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="151.2,41.6"
-          Id="Package\FELC - Loop SOD CSVs\Data Flow Task\Flat File Source"
-          TopLeft="300.99999551475,158.999997630715" />
-        <NodeLayout
-          Size="171.2,41.6"
+          Size="171,42"
           Id="Package\FELC - Loop SOD CSVs\Data Flow Task\OLE DB Destination"
           TopLeft="425.999993652105,295.999995589256" />
+        <NodeLayout
+          Size="151,42"
+          Id="Package\FELC - Loop SOD CSVs\Data Flow Task\Flat File Source"
+          TopLeft="300.99999551475,158.999997630715" />
         <EdgeLayout
           Id="Package\FELC - Loop SOD CSVs\Data Flow Task.Paths[Flat File Source Output]"
           TopLeft="376.599995514751,200.599997630715">

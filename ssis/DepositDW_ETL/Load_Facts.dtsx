@@ -1,0 +1,209 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/6/2026 12:41:52 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MOAZ"
+  DTS:CreatorName="moaz\Moaaz"
+  DTS:DTSID="{B03DA359-DE16-4815-B824-8FC410655A42}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Load_Facts"
+  DTS:PackageType="5"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{9FCFFBE8-F054-4810-8CE2-8905FD295548}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Load FactBranchDeposit"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{DB3D7924-441A-4DD6-AF2E-3AF5A72529B4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Load FactBranchDeposit"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B82150C3-4446-4040-87CC-F2045AAF78D4}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.FactBranchDeposit;&#xA;DELETE FROM dbo.ETL_Rejects WHERE PackageName = 'Load_Facts';&#xA;&#xA;INSERT INTO dbo.FactBranchDeposit (BranchKey, BankKey, CountyKey, [Year], Deposits, IsMainOffice)&#xA;SELECT br.BranchKey, bk.BankKey, c.CountyKey, TRY_CAST(TRIM(s.[YEAR]) AS INT),&#xA;       TRY_CAST(TRIM(s.DEPSUMBR) AS DECIMAL(18,0)) * 1000,&#xA;       CASE WHEN TRIM(s.BKMO) = '1' THEN 1 ELSE 0 END&#xA;FROM dbo.stg_sod s&#xA;JOIN dbo.DimBranch br ON br.UNINUMBR  = TRY_CAST(TRIM(s.UNINUMBR) AS INT)&#xA;JOIN dbo.DimBank   bk ON bk.CERT      = TRY_CAST(TRIM(s.CERT) AS INT)&#xA;JOIN dbo.DimCounty c  ON c.CountyFIPS = RIGHT('00000' + TRIM(s.STCNTYBR), 5)&#xA;WHERE TRY_CAST(TRIM(s.DEPSUMBR) AS DECIMAL(18,0)) IS NOT NULL;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Load FactCountyEconomy"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{DEA5F084-D2B1-4A06-8062-F5A7EE38357E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Load FactCountyEconomy"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B82150C3-4446-4040-87CC-F2045AAF78D4}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.FactCountyEconomy;&#xA;&#xA;INSERT INTO dbo.FactCountyEconomy (CountyKey, [Year], LaborForce, Unemployed, UnemploymentRate)&#xA;SELECT c.CountyKey, TRY_CAST(TRIM(l.[Year]) AS INT),&#xA;       TRY_CAST(TRIM(l.LaborForce) AS INT), TRY_CAST(TRIM(l.Unemployed) AS INT),&#xA;       ROUND(TRY_CAST(TRIM(l.UnemploymentRate) AS FLOAT), 2)&#xA;FROM dbo.stg_laus l&#xA;JOIN dbo.DimCounty c ON c.CountyFIPS = RIGHT('00' + TRIM(l.StateFIPSCode), 2) + RIGHT('000' + TRIM(l.CountyFIPSCode), 3)&#xA;WHERE l.LAUSCode LIKE 'CN%';&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Reject rows with no county"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{8A5C6039-AA61-4F98-AC65-1FA187A5DBEB}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Reject rows with no county"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B82150C3-4446-4040-87CC-F2045AAF78D4}"
+          SQLTask:SqlStatementSource="INSERT INTO dbo.ETL_Rejects (PackageName, SourceTable, ErrorMessage, RowData)&#xA;SELECT 'Load_Facts', 'stg_sod', 'CountyFIPS not in DimCounty',&#xA;       CONCAT('YEAR=', s.[YEAR], ';UNINUMBR=', s.UNINUMBR, ';STCNTYBR=', s.STCNTYBR, ';STALPBR=', s.STALPBR)&#xA;FROM dbo.stg_sod s&#xA;LEFT JOIN dbo.DimCounty c ON c.CountyFIPS = RIGHT('00000' + TRIM(s.STCNTYBR), 5)&#xA;WHERE c.CountyKey IS NULL;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Set IsNewBranch and ClosesNextYear"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{3DE86E9E-DEA8-42C9-8318-457BF60FFEFE}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Set IsNewBranch and ClosesNextYear"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B82150C3-4446-4040-87CC-F2045AAF78D4}"
+          SQLTask:SqlStatementSource="UPDATE f SET IsNewBranch = CASE WHEN f.[Year] &gt; 2022 AND p.BranchKey IS NULL THEN 1 ELSE 0 END&#xA;FROM dbo.FactBranchDeposit f&#xA;LEFT JOIN dbo.FactBranchDeposit p ON p.BranchKey = f.BranchKey AND p.[Year] = f.[Year] - 1;&#xA;&#xA;UPDATE f SET ClosesNextYear = CASE WHEN f.[Year] &lt; 2026 AND n.BranchKey IS NULL THEN 1 ELSE 0 END&#xA;FROM dbo.FactBranchDeposit f&#xA;LEFT JOIN dbo.FactBranchDeposit n ON n.BranchKey = f.BranchKey AND n.[Year] = f.[Year] + 1;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{1469F6E4-48C3-469B-B031-FBDDDD23BE95}"
+      DTS:From="Package\SQL - Load FactBranchDeposit"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SQL - Reject rows with no county" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{BB89D3BA-585A-4E59-AD4D-410B0B2387B9}"
+      DTS:From="Package\SQL - Reject rows with no county"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SQL - Load FactCountyEconomy" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{AEAF8DF1-9D67-4BB4-A5A4-D84086509BE8}"
+      DTS:From="Package\SQL - Load FactCountyEconomy"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\SQL - Set IsNewBranch and ClosesNextYear" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="170,42"
+          Id="Package\SQL - Load FactBranchDeposit"
+          TopLeft="406,120" />
+        <NodeLayout
+          Size="179,42"
+          Id="Package\SQL - Reject rows with no county"
+          TopLeft="401,216" />
+        <NodeLayout
+          Size="179,42"
+          Id="Package\SQL - Load FactCountyEconomy"
+          TopLeft="405,324" />
+        <NodeLayout
+          Size="179,42"
+          Id="Package\SQL - Set IsNewBranch and ClosesNextYear"
+          TopLeft="405,431" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="490.75,162">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,54"
+              Start="0,0"
+              End="0,46.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,46.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="492.5,258">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,66"
+              Start="0,0"
+              End="0,58.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,58.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="494.5,366">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,65"
+              Start="0,0"
+              End="0,57.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,57.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
