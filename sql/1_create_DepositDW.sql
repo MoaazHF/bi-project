@@ -188,7 +188,7 @@ AS
 SELECT
     br.UNINUMBR,
     f.[Year],
-    f.Deposits,@
+    f.Deposits,
     f.IsMainOffice,
     bk.SizeBand,
     br.ServiceType,
