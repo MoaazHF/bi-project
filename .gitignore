@@ -14,3 +14,7 @@ __pycache__/
 ~$*
 Thumbs.db
 .DS_Store
+
+
+#Testing Data
+vw_BranchYear_standin.csv
