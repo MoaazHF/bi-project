@@ -1,0 +1,2419 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/5/2026 6:09:17 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-IHITQLV"
+  DTS:CreatorName="DESKTOP-IHITQLV\LOQ"
+  DTS:DTSID="{F3777BB8-CCF7-4C18-A807-522D9A77C7A2}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="7"
+  DTS:VersionGUID="{B47A2C0F-2827-4B65-904D-B6094B376A2C}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Load DImBank"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{98CDD592-00B1-4630-9CA0-E2528C8B62B5}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Load DImBank"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Load DImBank\DST - DimBank"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="DST - DimBank"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimBank]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load DImBank\DST - DimBank.Connections[OleDbConnection]"
+                  connectionManagerID="{B82150C3-4446-4040-87CC-F2045AAF78D4}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost_SQLEXPRESS]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load DImBank\DST - DimBank.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load DImBank\DST - DimBank.Inputs[OLE DB Destination Input].Columns[CERT]"
+                      cachedDataType="i4"
+                      cachedName="CERT"
+                      externalMetadataColumnId="Package\DFT - Load DImBank\DST - DimBank.Inputs[OLE DB Destination Input].ExternalColumns[CERT]"
+                      lineageId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].Columns[CERT]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DImBank\DST - DimBank.Inputs[OLE DB Destination Input].Columns[BankName]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="BankName"
+                      externalMetadataColumnId="Package\DFT - Load DImBank\DST - DimBank.Inputs[OLE DB Destination Input].ExternalColumns[BankName]"
+                      lineageId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].Columns[BankName]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DImBank\DST - DimBank.Inputs[OLE DB Destination Input].Columns[BankClass]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="BankClass"
+                      externalMetadataColumnId="Package\DFT - Load DImBank\DST - DimBank.Inputs[OLE DB Destination Input].ExternalColumns[BankClass]"
+                      lineageId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].Columns[BankClass]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DImBank\DST - DimBank.Inputs[OLE DB Destination Input].ExternalColumns[BankKey]"
+                      dataType="i4"
+                      name="BankKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DImBank\DST - DimBank.Inputs[OLE DB Destination Input].ExternalColumns[CERT]"
+                      dataType="i4"
+                      name="CERT" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DImBank\DST - DimBank.Inputs[OLE DB Destination Input].ExternalColumns[BankName]"
+                      dataType="wstr"
+                      length="255"
+                      name="BankName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DImBank\DST - DimBank.Inputs[OLE DB Destination Input].ExternalColumns[BankClass]"
+                      dataType="wstr"
+                      length="50"
+                      name="BankClass" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DImBank\DST - DimBank.Inputs[OLE DB Destination Input].ExternalColumns[SizeBand]"
+                      dataType="wstr"
+                      length="50"
+                      name="SizeBand" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load DImBank\DST - DimBank.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - Load DImBank\DST - DimBank.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load DImBank\DST - DimBank.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DImBank\DST - DimBank.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load DImBank\DST - DimBank.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DImBank\DST - DimBank.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load DImBank\SRC - DimBank"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC - DimBank"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimBank]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">WITH LatestBank AS (
+    SELECT
+        TRY_CAST(TRIM(CERT) AS INT) AS CERT,
+        TRIM(NAMEFULL) AS BankName,
+        TRIM(BKCLASS) AS BankClass,
+        ROW_NUMBER() OVER (
+            PARTITION BY TRIM(CERT)
+            ORDER BY TRY_CAST(TRIM([YEAR]) AS INT) DESC
+        ) AS rn
+    FROM dbo.stg_sod
+    WHERE TRY_CAST(TRIM(CERT) AS INT) IS NOT NULL
+)
+SELECT CERT, BankName, BankClass
+FROM LatestBank
+WHERE rn = 1;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load DImBank\SRC - DimBank.Connections[OleDbConnection]"
+                  connectionManagerID="{B82150C3-4446-4040-87CC-F2045AAF78D4}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost_SQLEXPRESS]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].Columns[CERT]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].ExternalColumns[CERT]"
+                      lineageId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].Columns[CERT]"
+                      name="CERT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].Columns[BankName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].ExternalColumns[BankName]"
+                      length="255"
+                      lineageId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].Columns[BankName]"
+                      name="BankName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].Columns[BankClass]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].ExternalColumns[BankClass]"
+                      length="50"
+                      lineageId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].Columns[BankClass]"
+                      name="BankClass"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].ExternalColumns[CERT]"
+                      dataType="i4"
+                      name="CERT" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].ExternalColumns[BankName]"
+                      dataType="wstr"
+                      length="255"
+                      name="BankName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output].ExternalColumns[BankClass]"
+                      dataType="wstr"
+                      length="50"
+                      name="BankClass" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Error Output].Columns[CERT]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Error Output].Columns[CERT]"
+                      name="CERT" />
+                    <outputColumn
+                      refId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Error Output].Columns[BankName]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Error Output].Columns[BankName]"
+                      name="BankName" />
+                    <outputColumn
+                      refId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Error Output].Columns[BankClass]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Error Output].Columns[BankClass]"
+                      name="BankClass" />
+                    <outputColumn
+                      refId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Load DImBank.Paths[OLE DB Source Output]"
+              endId="Package\DFT - Load DImBank\DST - DimBank.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT - Load DImBank\SRC - DimBank.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Load DimBranch"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{25F1F3BC-6BBC-4ABC-B56C-A6A3004C899F}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Load DimBranch"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Load DimBranch\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimBranch]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load DimBranch\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{B82150C3-4446-4040-87CC-F2045AAF78D4}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost_SQLEXPRESS]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[UNINUMBR]"
+                      cachedDataType="i4"
+                      cachedName="UNINUMBR"
+                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UNINUMBR]"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[UNINUMBR]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[BranchName]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="BranchName"
+                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BranchName]"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[BranchName]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[City]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="City"
+                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[City]"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[City]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[State]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="State"
+                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[State]"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[State]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CountyFIPS]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="5"
+                      cachedName="CountyFIPS"
+                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CountyFIPS]"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[CountyFIPS]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BranchKey]"
+                      dataType="i4"
+                      name="BranchKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UNINUMBR]"
+                      dataType="i4"
+                      name="UNINUMBR" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BranchName]"
+                      dataType="wstr"
+                      length="255"
+                      name="BranchName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[City]"
+                      dataType="wstr"
+                      length="100"
+                      name="City" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[State]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="State" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Zip]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="Zip" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CountyFIPS]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      name="CountyFIPS" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Latitude]"
+                      dataType="numeric"
+                      name="Latitude"
+                      precision="9"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Longitude]"
+                      dataType="numeric"
+                      name="Longitude"
+                      precision="9"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ServiceType]"
+                      dataType="wstr"
+                      length="50"
+                      name="ServiceType" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[EstablishedDate]"
+                      dataType="dbDate"
+                      name="EstablishedDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load DimBranch\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load DimBranch\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">WITH LatestBranch AS (
+    SELECT
+        TRY_CAST(TRIM(UNINUMBR) AS INT) AS UNINUMBR,
+        TRIM(NAMEBR) AS BranchName,
+        TRIM(CITYBR) AS City,
+        CAST(TRIM(STALPBR) AS VARCHAR(2)) AS State,
+        CAST(RIGHT('00000' + TRIM(ZIPBR), 5) AS VARCHAR(10)) AS ZipCode,
+        CAST(RIGHT('00000' + TRIM(STCNTYBR), 5) AS VARCHAR(5)) AS CountyFIPS,
+        ROW_NUMBER() OVER (
+            PARTITION BY TRIM(UNINUMBR)
+            ORDER BY TRY_CAST(TRIM([YEAR]) AS INT) DESC
+        ) AS rn
+    FROM dbo.stg_sod
+    WHERE TRY_CAST(TRIM(UNINUMBR) AS INT) IS NOT NULL
+)
+SELECT UNINUMBR, BranchName, City, State, ZipCode, CountyFIPS
+FROM LatestBranch
+WHERE rn = 1;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load DimBranch\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="{B82150C3-4446-4040-87CC-F2045AAF78D4}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost_SQLEXPRESS]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[UNINUMBR]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UNINUMBR]"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[UNINUMBR]"
+                      name="UNINUMBR"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[BranchName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[BranchName]"
+                      length="255"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[BranchName]"
+                      name="BranchName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[City]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[City]"
+                      length="100"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[City]"
+                      name="City"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[State]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[State]"
+                      length="2"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[State]"
+                      name="State"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[ZipCode]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ZipCode]"
+                      length="10"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[ZipCode]"
+                      name="ZipCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[CountyFIPS]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CountyFIPS]"
+                      length="5"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].Columns[CountyFIPS]"
+                      name="CountyFIPS"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UNINUMBR]"
+                      dataType="i4"
+                      name="UNINUMBR" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[BranchName]"
+                      dataType="wstr"
+                      length="255"
+                      name="BranchName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[City]"
+                      dataType="wstr"
+                      length="100"
+                      name="City" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[State]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="State" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ZipCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="ZipCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CountyFIPS]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      name="CountyFIPS" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UNINUMBR]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UNINUMBR]"
+                      name="UNINUMBR" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[BranchName]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[BranchName]"
+                      name="BranchName" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[City]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[City]"
+                      name="City" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[State]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[State]"
+                      name="State" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ZipCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ZipCode]"
+                      name="ZipCode" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CountyFIPS]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CountyFIPS]"
+                      name="CountyFIPS" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Load DimBranch.Paths[OLE DB Source Output]"
+              endId="Package\DFT - Load DimBranch\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT - Load DimBranch\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Load DimCounty"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{38916041-1434-40D8-AB9D-FE15AD320743}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Load DimCounty"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Load DimCounty\clean county"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="clean county"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Load DimCounty\clean county.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load DimCounty\clean county.Inputs[Derived Column Input].Columns[StateFIPSCode]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="StateFIPSCode"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[StateFIPSCode]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimCounty\clean county.Inputs[Derived Column Input].Columns[CountyFIPSCode]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="CountyFIPSCode"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[CountyFIPSCode]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimCounty\clean county.Inputs[Derived Column Input].Columns[CountyNameState]"
+                      cachedDataType="wstr"
+                      cachedLength="150"
+                      cachedName="CountyNameState"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[CountyNameState]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT - Load DimCounty\clean county.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Output].Columns[Clean_CountyFIPS]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="5"
+                      lineageId="Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Output].Columns[Clean_CountyFIPS]"
+                      name="Clean_CountyFIPS"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,5,1252)([RIGHT]("00" + [TRIM](#{Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[StateFIPSCode]}),2) + [RIGHT]("000" + [TRIM](#{Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[CountyFIPSCode]}),3))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,5,1252)(RIGHT("00" + TRIM(StateFIPSCode),2) + RIGHT("000" + TRIM(CountyFIPSCode),3))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Output].Columns[Clean_StateFIPS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="2"
+                      lineageId="Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Output].Columns[Clean_StateFIPS]"
+                      name="Clean_StateFIPS"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,2)[RIGHT]("00" + [TRIM](#{Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[StateFIPSCode]}),2)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,2)RIGHT("00" + TRIM(StateFIPSCode),2)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Output].Columns[Clean_CountyName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Output].Columns[Clean_CountyName]"
+                      name="Clean_CountyName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,100)([FINDSTRING](#{Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[CountyNameState]},",",1) &gt; 0 ? [TRIM]([SUBSTRING](#{Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[CountyNameState]},1,[FINDSTRING](#{Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[CountyNameState]},",",1) - 1)) : [TRIM](#{Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[CountyNameState]}))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,100)(FINDSTRING(CountyNameState,",",1) &gt; 0 ? TRIM(SUBSTRING(CountyNameState,1,FINDSTRING(CountyNameState,",",1) - 1)) : TRIM(CountyNameState))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Output].Columns[Clean_StateAbbr]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="2"
+                      lineageId="Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Output].Columns[Clean_StateAbbr]"
+                      name="Clean_StateAbbr"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,2,1252)([FINDSTRING](#{Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[CountyNameState]},",",1) &gt; 0 ? [TRIM]([SUBSTRING](#{Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[CountyNameState]},[FINDSTRING](#{Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[CountyNameState]},",",1) + 1,3)) : "")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,2,1252)(FINDSTRING(CountyNameState,",",1) &gt; 0 ? TRIM(SUBSTRING(CountyNameState,FINDSTRING(CountyNameState,",",1) + 1,3)) : "")</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT - Load DimCounty\clean county.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load DimCounty\CS - Valid LAUS Rows"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="CS - Valid LAUS Rows"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Load DimCounty\CS - Valid LAUS Rows.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load DimCounty\CS - Valid LAUS Rows.Inputs[Conditional Split Input].Columns[LAUSCode]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="LAUSCode"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[LAUSCode]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load DimCounty\CS - Valid LAUS Rows.Outputs[ValidCounties]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="ValidCounties"
+                  synchronousInputId="Package\DFT - Load DimCounty\CS - Valid LAUS Rows.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">![ISNULL](#{Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[LAUSCode]}) &amp;&amp; [SUBSTRING]([TRIM](#{Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[LAUSCode]}),1,2) == "CN"</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">!ISNULL(LAUSCode) &amp;&amp; SUBSTRING(TRIM(LAUSCode),1,2) == "CN"</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load DimCounty\CS - Valid LAUS Rows.Outputs[Conditional Split Default Output]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Conditional Split Default Output"
+                  synchronousInputId="Package\DFT - Load DimCounty\CS - Valid LAUS Rows.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load DimCounty\CS - Valid LAUS Rows.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\DFT - Load DimCounty\CS - Valid LAUS Rows.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\CS - Valid LAUS Rows.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DimCounty\CS - Valid LAUS Rows.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\CS - Valid LAUS Rows.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DimCounty\CS - Valid LAUS Rows.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load DimCounty\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimCounty]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load DimCounty\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{B82150C3-4446-4040-87CC-F2045AAF78D4}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost_SQLEXPRESS]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load DimCounty\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load DimCounty\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Clean_CountyFIPS]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="5"
+                      cachedName="Clean_CountyFIPS"
+                      cachedSortKeyPosition="1"
+                      externalMetadataColumnId="Package\DFT - Load DimCounty\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CountyFIPS]"
+                      lineageId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[Clean_CountyFIPS]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimCounty\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Clean_CountyName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Clean_CountyName"
+                      externalMetadataColumnId="Package\DFT - Load DimCounty\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CountyName]"
+                      lineageId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[Clean_CountyName]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DimCounty\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Clean_StateAbbr]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="Clean_StateAbbr"
+                      externalMetadataColumnId="Package\DFT - Load DimCounty\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[State]"
+                      lineageId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[Clean_StateAbbr]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimCounty\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CountyKey]"
+                      dataType="i4"
+                      name="CountyKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimCounty\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CountyFIPS]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      name="CountyFIPS" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimCounty\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CountyName]"
+                      dataType="wstr"
+                      length="150"
+                      name="CountyName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimCounty\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[State]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="State" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load DimCounty\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - Load DimCounty\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DimCounty\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DimCounty\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load DimCounty\Sort"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by 'customer id' before it is written to a flat file and delivered to another department. Note: We do not recommend this transformation for large data flows."
+              name="Sort"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                  name="EliminateDuplicates">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the maximum number of threads to use for sorting."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load DimCounty\Sort.Inputs[Sort Input]"
+                  name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Inputs[Sort Input].Columns[LAUSCode]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="LAUSCode"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[LAUSCode]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Inputs[Sort Input].Columns[StateFIPSCode]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="StateFIPSCode"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[StateFIPSCode]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Inputs[Sort Input].Columns[CountyFIPSCode]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="CountyFIPSCode"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[CountyFIPSCode]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Inputs[Sort Input].Columns[CountyNameState]"
+                      cachedDataType="wstr"
+                      cachedLength="150"
+                      cachedName="CountyNameState"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[CountyNameState]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Inputs[Sort Input].Columns[Year]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="Year"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[Year]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Inputs[Sort Input].Columns[LaborForce]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="LaborForce"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[LaborForce]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Inputs[Sort Input].Columns[Employed]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Employed"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[Employed]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Inputs[Sort Input].Columns[Unemployed]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Unemployed"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[Unemployed]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Inputs[Sort Input].Columns[UnemploymentRate]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="UnemploymentRate"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[UnemploymentRate]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Inputs[Sort Input].Columns[Clean_CountyFIPS]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="5"
+                      cachedName="Clean_CountyFIPS"
+                      lineageId="Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Output].Columns[Clean_CountyFIPS]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Inputs[Sort Input].Columns[Clean_StateFIPS]"
+                      cachedDataType="wstr"
+                      cachedLength="2"
+                      cachedName="Clean_StateFIPS"
+                      lineageId="Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Output].Columns[Clean_StateFIPS]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Inputs[Sort Input].Columns[Clean_CountyName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Clean_CountyName"
+                      lineageId="Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Output].Columns[Clean_CountyName]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Inputs[Sort Input].Columns[Clean_StateAbbr]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="Clean_StateAbbr"
+                      lineageId="Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Output].Columns[Clean_StateAbbr]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output]"
+                  isSorted="true"
+                  name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[LAUSCode]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[LAUSCode]"
+                      name="LAUSCode">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[LAUSCode]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[StateFIPSCode]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[StateFIPSCode]"
+                      name="StateFIPSCode">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[StateFIPSCode]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[CountyFIPSCode]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[CountyFIPSCode]"
+                      name="CountyFIPSCode">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[CountyFIPSCode]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[CountyNameState]"
+                      dataType="wstr"
+                      length="150"
+                      lineageId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[CountyNameState]"
+                      name="CountyNameState">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[CountyNameState]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[Year]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[Year]"
+                      name="Year">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[Year]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[LaborForce]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[LaborForce]"
+                      name="LaborForce">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[LaborForce]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[Employed]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[Employed]"
+                      name="Employed">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[Employed]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[Unemployed]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[Unemployed]"
+                      name="Unemployed">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[Unemployed]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[UnemploymentRate]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[UnemploymentRate]"
+                      name="UnemploymentRate">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[UnemploymentRate]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[Clean_CountyFIPS]"
+                      codePage="1252"
+                      dataType="str"
+                      length="5"
+                      lineageId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[Clean_CountyFIPS]"
+                      name="Clean_CountyFIPS"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Output].Columns[Clean_CountyFIPS]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[Clean_StateFIPS]"
+                      dataType="wstr"
+                      length="2"
+                      lineageId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[Clean_StateFIPS]"
+                      name="Clean_StateFIPS">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Output].Columns[Clean_StateFIPS]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[Clean_CountyName]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[Clean_CountyName]"
+                      name="Clean_CountyName">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Output].Columns[Clean_CountyName]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[Clean_StateAbbr]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      lineageId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output].Columns[Clean_StateAbbr]"
+                      name="Clean_StateAbbr">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Output].Columns[Clean_StateAbbr]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load DimCounty\SRC - stg_laus"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC - stg_laus"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[stg_laus]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load DimCounty\SRC - stg_laus.Connections[OleDbConnection]"
+                  connectionManagerID="{B82150C3-4446-4040-87CC-F2045AAF78D4}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost_SQLEXPRESS]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[LAUSCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].ExternalColumns[LAUSCode]"
+                      length="50"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[LAUSCode]"
+                      name="LAUSCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[StateFIPSCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].ExternalColumns[StateFIPSCode]"
+                      length="10"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[StateFIPSCode]"
+                      name="StateFIPSCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[CountyFIPSCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].ExternalColumns[CountyFIPSCode]"
+                      length="10"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[CountyFIPSCode]"
+                      name="CountyFIPSCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[CountyNameState]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].ExternalColumns[CountyNameState]"
+                      length="150"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[CountyNameState]"
+                      name="CountyNameState"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[Year]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].ExternalColumns[Year]"
+                      length="10"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[Year]"
+                      name="Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[LaborForce]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].ExternalColumns[LaborForce]"
+                      length="50"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[LaborForce]"
+                      name="LaborForce"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[Employed]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].ExternalColumns[Employed]"
+                      length="50"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[Employed]"
+                      name="Employed"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[Unemployed]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].ExternalColumns[Unemployed]"
+                      length="50"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[Unemployed]"
+                      name="Unemployed"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[UnemploymentRate]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].ExternalColumns[UnemploymentRate]"
+                      length="50"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].Columns[UnemploymentRate]"
+                      name="UnemploymentRate"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].ExternalColumns[LAUSCode]"
+                      dataType="wstr"
+                      length="50"
+                      name="LAUSCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].ExternalColumns[StateFIPSCode]"
+                      dataType="wstr"
+                      length="10"
+                      name="StateFIPSCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].ExternalColumns[CountyFIPSCode]"
+                      dataType="wstr"
+                      length="10"
+                      name="CountyFIPSCode" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].ExternalColumns[CountyNameState]"
+                      dataType="wstr"
+                      length="150"
+                      name="CountyNameState" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].ExternalColumns[Year]"
+                      dataType="wstr"
+                      length="10"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].ExternalColumns[LaborForce]"
+                      dataType="wstr"
+                      length="50"
+                      name="LaborForce" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].ExternalColumns[Employed]"
+                      dataType="wstr"
+                      length="50"
+                      name="Employed" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].ExternalColumns[Unemployed]"
+                      dataType="wstr"
+                      length="50"
+                      name="Unemployed" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output].ExternalColumns[UnemploymentRate]"
+                      dataType="wstr"
+                      length="50"
+                      name="UnemploymentRate" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[LAUSCode]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[LAUSCode]"
+                      name="LAUSCode" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[StateFIPSCode]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[StateFIPSCode]"
+                      name="StateFIPSCode" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[CountyFIPSCode]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[CountyFIPSCode]"
+                      name="CountyFIPSCode" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[CountyNameState]"
+                      dataType="wstr"
+                      length="150"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[CountyNameState]"
+                      name="CountyNameState" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[Year]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[Year]"
+                      name="Year" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[LaborForce]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[LaborForce]"
+                      name="LaborForce" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[Employed]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[Employed]"
+                      name="Employed" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[Unemployed]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[Unemployed]"
+                      name="Unemployed" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[UnemploymentRate]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[UnemploymentRate]"
+                      name="UnemploymentRate" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Load DimCounty.Paths[Derived Column Output]"
+              endId="Package\DFT - Load DimCounty\Sort.Inputs[Sort Input]"
+              name="Derived Column Output"
+              startId="Package\DFT - Load DimCounty\clean county.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT - Load DimCounty.Paths[OLE DB Source Output]"
+              endId="Package\DFT - Load DimCounty\CS - Valid LAUS Rows.Inputs[Conditional Split Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT - Load DimCounty\SRC - stg_laus.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT - Load DimCounty.Paths[Sort Output]"
+              endId="Package\DFT - Load DimCounty\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Sort Output"
+              startId="Package\DFT - Load DimCounty\Sort.Outputs[Sort Output]" />
+            <path
+              refId="Package\DFT - Load DimCounty.Paths[ValidCounties]"
+              endId="Package\DFT - Load DimCounty\clean county.Inputs[Derived Column Input]"
+              name="ValidCounties"
+              startId="Package\DFT - Load DimCounty\CS - Valid LAUS Rows.Outputs[ValidCounties]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{0DC2D26C-DBD4-4018-9574-238521965486}"
+      DTS:From="Package\DFT - Load DimCounty"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\DFT - Load DImBank" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{58E2C3B3-A5A9-49B1-BF1B-3587EF491507}"
+      DTS:From="Package\DFT - Load DImBank"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\DFT - Load DimBranch" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="184.8,41.6"
+          Id="Package\DFT - Load DimCounty"
+          TopLeft="56.6666635705366,32.0666664436791" />
+        <NodeLayout
+          Size="176,41.6"
+          Id="Package\DFT - Load DImBank"
+          TopLeft="250.833319628405,138.666665702396" />
+        <NodeLayout
+          Size="184.8,41.6"
+          Id="Package\DFT - Load DimBranch"
+          TopLeft="381.66664581332,254.799998228153" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="149.066663570537,73.6666664436791">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="189.766656057868,64.9999992587169"
+              Start="0,0"
+              End="189.766656057868,57.4999992587169">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.4999996293584" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28.4999996293584"
+                    Point2="0,32.4999996293584"
+                    Point3="4,32.4999996293584" />
+                  <mssgle:LineSegment
+                    End="185.766656057868,32.4999996293584" />
+                  <mssgle:CubicBezierSegment
+                    Point1="185.766656057868,32.4999996293584"
+                    Point2="189.766656057868,32.4999996293584"
+                    Point3="189.766656057868,36.4999996293584" />
+                  <mssgle:LineSegment
+                    End="189.766656057868,57.4999992587169" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="338.833319628405,180.266665702396">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="135.233326184915,74.5333325257567"
+              Start="0,0"
+              End="135.233326184915,67.0333325257567">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.2666662628784" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,33.2666662628784"
+                    Point2="0,37.2666662628784"
+                    Point3="4,37.2666662628784" />
+                  <mssgle:LineSegment
+                    End="131.233326184915,37.2666662628784" />
+                  <mssgle:CubicBezierSegment
+                    Point1="131.233326184915,37.2666662628784"
+                    Point2="135.233326184915,37.2666662628784"
+                    Point3="135.233326184915,41.2666662628784" />
+                  <mssgle:LineSegment
+                    End="135.233326184915,67.0333325257567" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT - Load DimCounty">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="148,41.6"
+          Id="Package\DFT - Load DimCounty\SRC - stg_laus"
+          TopLeft="66.6666630241608,56.3333329415983" />
+        <NodeLayout
+          Size="184,41.6"
+          Id="Package\DFT - Load DimCounty\CS - Valid LAUS Rows"
+          TopLeft="60.8333300095466,143.866665666236" />
+        <EdgeLayout
+          Id="Package\DFT - Load DimCounty.Paths[OLE DB Source Output]"
+          TopLeft="140.666663024161,97.9333329415983">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="12.1666669853858,45.9333327246376"
+              Start="0,0"
+              End="12.1666669853858,38.4333327246376">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.9666663623188" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,18.9666663623188"
+                    Point2="0,22.9666663623188"
+                    Point3="4,22.9666663623188" />
+                  <mssgle:LineSegment
+                    End="8.16666698538583,22.9666663623188" />
+                  <mssgle:CubicBezierSegment
+                    Point1="8.16666698538583,22.9666663623188"
+                    Point2="12.1666669853858,22.9666663623188"
+                    Point3="12.1666669853858,26.9666663623188" />
+                  <mssgle:LineSegment
+                    End="12.1666669853858,38.4333327246376" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="136.8,41.6"
+          Id="Package\DFT - Load DimCounty\clean county"
+          TopLeft="74.9999959021808,254.799998228153" />
+        <EdgeLayout
+          Id="Package\DFT - Load DimCounty.Paths[ValidCounties]"
+          TopLeft="152.833330009547,185.466665666236">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-9.43333410736574,69.3333325619168"
+              Start="0,0"
+              End="-9.43333410736574,61.8333325619168">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.6666662809584" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,30.6666662809584"
+                    Point2="0,34.6666662809584"
+                    Point3="-4,34.6666662809584" />
+                  <mssgle:LineSegment
+                    End="-5.43333410736574,34.6666662809584" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-5.43333410736574,34.6666662809584"
+                    Point2="-9.43333410736574,34.6666662809584"
+                    Point3="-9.43333410736574,38.6666662809584" />
+                  <mssgle:LineSegment
+                    End="-9.43333410736574,61.8333325619168" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-35.2824287724329,39.6666662809584,61.1315234375,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="97.6,41.6"
+          Id="Package\DFT - Load DimCounty\Sort"
+          TopLeft="103.333327687449,338.333331097431" />
+        <EdgeLayout
+          Id="Package\DFT - Load DimCounty.Paths[Derived Column Output]"
+          TopLeft="143.399995902181,296.399998228153">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="8.73333178526835,41.933332869278"
+              Start="0,0"
+              End="8.73333178526835,34.433332869278">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.966666434639" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.966666434639"
+                    Point2="0,20.966666434639"
+                    Point3="4,20.966666434639" />
+                  <mssgle:LineSegment
+                    End="4.73333178526835,20.966666434639" />
+                  <mssgle:CubicBezierSegment
+                    Point1="4.73333178526835,20.966666434639"
+                    Point2="8.73333178526835,20.966666434639"
+                    Point3="8.73333178526835,24.966666434639" />
+                  <mssgle:LineSegment
+                    End="8.73333178526835,34.433332869278" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\DFT - Load DimCounty\OLE DB Destination"
+          TopLeft="67.4999963119627,485.733331368632" />
+        <EdgeLayout
+          Id="Package\DFT - Load DimCounty.Paths[Sort Output]"
+          TopLeft="152.616661999706,379.933331097431">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,105.800000271201"
+              Start="0,0"
+              End="0,98.300000271201">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,98.300000271201" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load DimCounty\SRC - stg_laus">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load DimCounty\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT - Load DImBank">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="151.2,41.6"
+          Id="Package\DFT - Load DImBank\SRC - DimBank"
+          TopLeft="291.999995648861,33.9999994933605" />
+        <NodeLayout
+          Size="150.4,41.6"
+          Id="Package\DFT - Load DImBank\DST - DimBank"
+          TopLeft="390.999994173646,115.999998271465" />
+        <EdgeLayout
+          Id="Package\DFT - Load DImBank.Paths[OLE DB Source Output]"
+          TopLeft="367.599995648861,75.5999994933605">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="98.599998524785,40.3999987781048"
+              Start="0,0"
+              End="98.599998524785,32.8999987781048">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.1999993890524" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.1999993890524"
+                    Point2="0,20.1999993890524"
+                    Point3="4,20.1999993890524" />
+                  <mssgle:LineSegment
+                    End="94.599998524785,20.1999993890524" />
+                  <mssgle:CubicBezierSegment
+                    Point1="94.599998524785,20.1999993890524"
+                    Point2="98.599998524785,20.1999993890524"
+                    Point3="98.599998524785,24.1999993890524" />
+                  <mssgle:LineSegment
+                    End="98.599998524785,32.8999987781048" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <TaskHost
+    design-time-name="Package\DFT - Load DimBranch">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\DFT - Load DimBranch\OLE DB Destination"
+          TopLeft="366.999994531274,197.99999704957" />
+        <NodeLayout
+          Size="152,41.6"
+          Id="Package\DFT - Load DimBranch\OLE DB Source"
+          TopLeft="312.999995335937,84.9999987334013" />
+        <EdgeLayout
+          Id="Package\DFT - Load DimBranch.Paths[OLE DB Source Output]"
+          TopLeft="388.999995335937,126.599998733401">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="63.5999991953373,71.3999983161688"
+              Start="0,0"
+              End="63.5999991953373,63.8999983161688">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.6999991580844" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31.6999991580844"
+                    Point2="0,35.6999991580844"
+                    Point3="4,35.6999991580844" />
+                  <mssgle:LineSegment
+                    End="59.5999991953373,35.6999991580844" />
+                  <mssgle:CubicBezierSegment
+                    Point1="59.5999991953373,35.6999991580844"
+                    Point2="63.5999991953373,35.6999991580844"
+                    Point3="63.5999991953373,39.6999991580844" />
+                  <mssgle:LineSegment
+                    End="63.5999991953373,63.8999983161688" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load DImBank\SRC - DimBank">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load DImBank\DST - DimBank">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load DimBranch\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load DimBranch\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
