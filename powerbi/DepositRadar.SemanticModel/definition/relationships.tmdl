@@ -1,0 +1,49 @@
+relationship 173eb1be-4e8f-474d-b58c-b71ca31f79a6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimBranch.EstablishedDate
+	toColumn: LocalDateTable_a98fe4ca-8de1-4557-b38f-68fac15ccfe2.Date
+
+relationship cbab2f46-1582-4d83-8e5d-7415130c701e
+	fromColumn: FactBranchDeposit.BranchKey
+	toColumn: DimBranch.BranchKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 78375fc0-8dec-4944-96e2-07eb2b18651d
+	fromColumn: FactBranchDeposit.BankKey
+	toColumn: DimBank.BankKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 1e3b0f8b-5ddd-4e07-bd00-3bb753821c0c
+	fromColumn: FactBranchDeposit.CountyKey
+	toColumn: DimCounty.CountyKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 4b3b4687-6d33-4c0d-afe1-36f9f5cc5e87
+	fromColumn: FactBranchDeposit.Year
+	toColumn: DimYear.Year
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0b624478-7aa8-4d95-811e-3a65ebcabfc8
+	fromColumn: FactCountyEconomy.CountyKey
+	toColumn: DimCounty.CountyKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship cd31788e-630c-45ef-8f9e-87d1e04e6e64
+	fromColumn: FactCountyEconomy.Year
+	toColumn: DimYear.Year
+
+	annotation PBI_IsFromSource = FS
+
+relationship cf341648-99a7-40b0-9e60-a07a83009e4a
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: DepositForecast.BranchKey
+	toColumn: DimBranch.BranchKey
+
+	annotation PBI_IsFromSource = FS
+

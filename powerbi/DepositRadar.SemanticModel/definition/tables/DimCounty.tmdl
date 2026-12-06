@@ -1,0 +1,48 @@
+table DimCounty
+	lineageTag: bd5d8659-69b9-4f60-8533-0ae014ddefab
+
+	column CountyKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6faf2b01-5b4c-4af2-b155-adcc7e9bd302
+		summarizeBy: none
+		sourceColumn: CountyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountyFIPS
+		dataType: string
+		lineageTag: c0b11f1a-7c86-4fac-8623-3a6ae4371482
+		summarizeBy: none
+		sourceColumn: CountyFIPS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountyName
+		dataType: string
+		lineageTag: 8a5dff57-aeb3-40c0-a84c-d34a86ebb6a7
+		summarizeBy: none
+		sourceColumn: CountyName
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 0bd0e8ff-fc10-4779-8685-633626ff928e
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCounty = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "DepositDW"),
+				    dbo_DimCounty = Source{[Schema="dbo",Item="DimCounty"]}[Data]
+				in
+				    dbo_DimCounty
+
+	annotation PBI_ResultType = Table
+

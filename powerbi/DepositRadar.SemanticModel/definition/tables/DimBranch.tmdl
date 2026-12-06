@@ -1,0 +1,127 @@
+table DimBranch
+	lineageTag: 98a42923-2571-4cd0-bbff-20d69abbf68a
+
+	column BranchKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3e85167d-cc44-4301-afad-504684963d7d
+		summarizeBy: none
+		sourceColumn: BranchKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNINUMBR
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 046b4036-4e7d-4933-b4fe-2e0afdd36114
+		summarizeBy: sum
+		sourceColumn: UNINUMBR
+
+		annotation SummarizationSetBy = Automatic
+
+	column BranchName
+		dataType: string
+		lineageTag: 113891f8-4e2d-4b88-9fa5-5605eb96d066
+		summarizeBy: none
+		sourceColumn: BranchName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 77f88417-e1eb-4fa2-af5a-2f3143d79f98
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 9230b112-16d3-46d4-9a81-f974a4f418d1
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateLocation = DimBranch[State] & ", USA"
+		dataType: string
+		dataCategory: Place
+		summarizeBy: none
+
+	column Zip
+		dataType: string
+		lineageTag: a0100eb7-76ee-4365-9e09-d85081e2b6aa
+		summarizeBy: none
+		sourceColumn: Zip
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountyFIPS
+		dataType: string
+		lineageTag: 6daf63be-3da6-42e6-9c71-3a0b3ec8f217
+		summarizeBy: none
+		sourceColumn: CountyFIPS
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude
+		dataType: double
+		lineageTag: c8a97a6f-fcad-4db9-821c-69039e86ad95
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Longitude
+		dataType: double
+		lineageTag: 3bfc2f96-9022-4110-9531-ba27c6f7bbc7
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ServiceType
+		dataType: string
+		lineageTag: a6f09514-6a09-459d-ac8d-8c3ef06e13b5
+		summarizeBy: none
+		sourceColumn: ServiceType
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstablishedDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1c911028-c3d3-4fb5-ad7b-d9859cb95af5
+		summarizeBy: none
+		sourceColumn: EstablishedDate
+
+		variation Variation
+			isDefault
+			relationship: 173eb1be-4e8f-474d-b58c-b71ca31f79a6
+			defaultHierarchy: LocalDateTable_a98fe4ca-8de1-4557-b38f-68fac15ccfe2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition DimBranch = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "DepositDW"),
+				    dbo_DimBranch = Source{[Schema="dbo",Item="DimBranch"]}[Data]
+				in
+				    dbo_DimBranch
+
+	annotation PBI_ResultType = Table
+

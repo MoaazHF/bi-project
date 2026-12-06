@@ -1,0 +1,57 @@
+// Paste into Power BI: DAX query view -> Run -> "Update model with changes".
+// Needs the _Measures table first: Modeling -> New table -> _Measures = ROW("x", 1)
+
+DEFINE
+    // Deposits
+    MEASURE _Measures[Total Deposits] = SUM(FactBranchDeposit[Deposits])
+    MEASURE _Measures[Deposits PY] =
+        VAR y = MAX(DimYear[Year])
+        RETURN CALCULATE([Total Deposits], DimYear[Year] = y - 1)
+    MEASURE _Measures[Deposit Change] =
+        IF(NOT ISBLANK([Deposits PY]), [Total Deposits] - [Deposits PY])
+    MEASURE _Measures[Deposit Growth %] = DIVIDE([Deposit Change], [Deposits PY])
+    MEASURE _Measures[Deposits 2022] = CALCULATE([Total Deposits], DimYear[Year] = 2022)
+    MEASURE _Measures[Deposits 2026] = CALCULATE([Total Deposits], DimYear[Year] = 2026)
+    MEASURE _Measures[Change 2022-2026] = [Deposits 2026] - [Deposits 2022]
+    MEASURE _Measures[Growth % 2022-2026] = DIVIDE([Change 2022-2026], [Deposits 2022])
+
+    // Branches and banks
+    MEASURE _Measures[Branches] = DISTINCTCOUNT(FactBranchDeposit[BranchKey])
+    MEASURE _Measures[New Branches] = CALCULATE([Branches], FactBranchDeposit[IsNewBranch] = TRUE())
+    MEASURE _Measures[Closing Branches] = CALCULATE([Branches], FactBranchDeposit[ClosesNextYear] = TRUE())
+    MEASURE _Measures[Banks] = DISTINCTCOUNT(FactBranchDeposit[BankKey])
+    MEASURE _Measures[Big Bank Share %] =
+        DIVIDE(CALCULATE([Total Deposits], DimBank[SizeBand] = "Over $100B"), [Total Deposits])
+
+    // Unemployment (deposits of year Y are compared with unemployment of Y-1)
+    MEASURE _Measures[Unemployment %] = AVERAGE(FactCountyEconomy[UnemploymentRate])
+    MEASURE _Measures[Unemployment PY] =
+        VAR y = MAX(DimYear[Year])
+        RETURN CALCULATE([Unemployment %], DimYear[Year] = y - 1)
+    MEASURE _Measures[County Loss Rank] =
+        RANKX(ALL(DimCounty[CountyName], DimCounty[State]), [Deposit Change], , ASC)
+
+    // Forecast
+    MEASURE _Measures[Forecast 2027] = SUM(DepositForecast[Forecast2027])
+    MEASURE _Measures[Forecast Base 2026] = SUM(DepositForecast[Deposits2026])
+    MEASURE _Measures[Forecast Change %] =
+        DIVIDE([Forecast 2027] - [Forecast Base 2026], [Forecast Base 2026])
+    MEASURE _Measures[At-Risk Branches] =
+        CALCULATE(COUNTROWS(DepositForecast), DepositForecast[AtRisk] = TRUE())
+    // Branches above $10B are bank-wide booking offices, not local branches (decision 7)
+    MEASURE _Measures[Deposits at Risk] =
+        CALCULATE(SUM(DepositForecast[Deposits2026]),
+                  DepositForecast[AtRisk] = TRUE(),
+                  DepositForecast[Deposits2026] <= 10000000000)
+    // Same, but follows bank / county filters through each branch's 2026 owner and county
+    MEASURE _Measures[Deposits at Risk by Owner] =
+        VAR br = CALCULATETABLE(VALUES(FactBranchDeposit[BranchKey]), DimYear[Year] = 2026)
+        RETURN CALCULATE([Deposits at Risk], TREATAS(br, DepositForecast[BranchKey]))
+
+EVALUATE
+    ROW(
+        "Total Deposits", [Total Deposits],
+        "Branches", [Branches],
+        "At-Risk Branches", [At-Risk Branches],
+        "Deposits at Risk", [Deposits at Risk]
+    )

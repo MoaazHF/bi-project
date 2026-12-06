@@ -1,0 +1,236 @@
+table _Measures
+	lineageTag: 39a29bb1-373d-477d-a1cd-128501c670d9
+
+	measure 'Total Deposits' = SUM(FactBranchDeposit[Deposits])
+		formatString: \$#,0
+		lineageTag: 7d8ea27c-950b-4218-aad0-c8ca293a4180
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Deposits PY' = IF(HASONEVALUE(DimYear[Year]), CALCULATE([Total Deposits], DimYear[Year] = MAX(DimYear[Year]) - 1))
+		formatString: \$#,0
+		lineageTag: d72eb677-7926-4abf-9901-eaa74e9ce432
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Deposit Change' = ```
+			
+			        IF(NOT ISBLANK([Deposits PY]), [Total Deposits] - [Deposits PY])
+			```
+		formatString: \$#,0
+		lineageTag: c9f4040e-4cbb-450d-8516-2a19374123ba
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Deposit Growth %' = DIVIDE([Deposit Change], [Deposits PY])
+		formatString: 0.0%
+		lineageTag: 1124e79a-ed70-419a-9cf2-76520b1976fd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Deposits 2022' = CALCULATE([Total Deposits], DimYear[Year] = 2022)
+		formatString: \$#,0
+		lineageTag: 11c393b6-7c34-47e0-8d75-898d9358cfd9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Deposits 2026' = CALCULATE([Total Deposits], DimYear[Year] = 2026)
+		formatString: \$#,0
+		lineageTag: d2f05d88-67e2-44c1-858f-02aa3c8d9e58
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Change 2022-2026' = [Deposits 2026] - [Deposits 2022]
+		formatString: \$#,0
+		lineageTag: 45668166-dd86-4b8a-89da-0bd1dec0d2cb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Growth % 2022-2026' = DIVIDE([Change 2022-2026], [Deposits 2022])
+		formatString: 0.0%
+		lineageTag: 729d520c-ea54-425f-bd0e-9b1530a3fed4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Branches = DISTINCTCOUNT(FactBranchDeposit[BranchKey])
+		formatString: #,0
+		lineageTag: 75bc98a3-f84e-47eb-9437-b19a5df15877
+
+	measure 'New Branches' = CALCULATE([Branches], FactBranchDeposit[IsNewBranch] = TRUE())
+		formatString: #,0
+		lineageTag: 747f4ac1-252f-4668-b425-4d7ea3821238
+
+	measure 'Closing Branches' = CALCULATE([Branches], FactBranchDeposit[ClosesNextYear] = TRUE())
+		formatString: #,0
+		lineageTag: eb221599-4ef0-4fe7-a044-55ab04c2d950
+
+	measure Banks = DISTINCTCOUNT(FactBranchDeposit[BankKey])
+		formatString: #,0
+		lineageTag: 711070d3-aff7-4a42-a70f-3e5478da8613
+
+	measure 'Big Bank Share %' = ```
+			
+			        DIVIDE(CALCULATE([Total Deposits], DimBank[SizeBand] = "Over $100B"), [Total Deposits])
+			```
+		formatString: 0.0%
+		lineageTag: 1b48f981-3426-4589-bc45-dcb9c4a3dad7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Unemployment %' = DIVIDE(SUM(FactCountyEconomy[Unemployed]), SUM(FactCountyEconomy[LaborForce])) * 100
+		formatString: 0.0
+		lineageTag: 70376624-32b9-4834-a753-abb9e3f90b53
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Unemployment PY' = IF(HASONEVALUE(DimYear[Year]), CALCULATE([Unemployment %], DimYear[Year] = MAX(DimYear[Year]) - 1))
+		formatString: 0.0
+		lineageTag: f4854675-40da-4519-b229-a81d62a89ea6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'County Loss Rank' = ```
+			
+			        RANKX(ALL(DimCounty[CountyName], DimCounty[State]), [Deposit Change], , ASC)
+			```
+		formatString: 0
+		lineageTag: da4353e9-dc14-4fad-83af-a719d3b83e40
+
+	measure 'Forecast 2027' = SUM(DepositForecast[Forecast2027])
+		formatString: \$#,0
+		lineageTag: effd443e-c52d-4071-8c3b-fe4376d74844
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Forecast Base 2026' = SUM(DepositForecast[Deposits2026])
+		formatString: \$#,0
+		lineageTag: 50fd7268-9c81-436a-952f-129e59f2cb8f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Forecast Change %' = ```
+			
+			        DIVIDE([Forecast 2027] - [Forecast Base 2026], [Forecast Base 2026])
+			```
+		formatString: 0.0%
+		lineageTag: 63f2f8ba-c5e0-47e1-8563-e01b8abb9331
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'At-Risk Branches' = ```
+			
+			        CALCULATE(COUNTROWS(DepositForecast), DepositForecast[AtRisk] = TRUE())
+			```
+		formatString: #,0
+		lineageTag: 1d4a1f7c-6bf6-41fd-a09e-88b39fc80547
+
+	measure 'Deposits at Risk' = ```
+			
+			        CALCULATE(SUM(DepositForecast[Deposits2026]),
+			                  DepositForecast[AtRisk] = TRUE(),
+			                  DepositForecast[Deposits2026] <= 10000000000)
+			```
+		formatString: \$#,0
+		lineageTag: c695542b-2678-48a9-a451-c98fb2f4bc55
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Deposits at Risk by Owner' = ```
+			
+			        VAR br = CALCULATETABLE(VALUES(FactBranchDeposit[BranchKey]), DimYear[Year] = 2026)
+			        RETURN CALCULATE([Deposits at Risk], TREATAS(br, DepositForecast[BranchKey]))
+			```
+		formatString: \$#,0
+		lineageTag: 7ffab278-6fc0-4bd1-a6dd-a5c7c9b86789
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Branches 2026' = CALCULATE([Branches], DimYear[Year] = 2026)
+		formatString: #,0
+
+	measure 'Banks 2026' = CALCULATE([Banks], DimYear[Year] = 2026)
+		formatString: #,0
+
+	measure 'Big Bank Share 2026' = CALCULATE([Big Bank Share %], DimYear[Year] = 2026)
+		formatString: 0.0%
+
+	measure 'Branch Deposits 2022' = CALCULATE([Deposits 2022], FactBranchDeposit[IsMainOffice] = FALSE())
+		formatString: \$#,0
+
+	measure 'Branch Deposits 2026' = CALCULATE([Deposits 2026], FactBranchDeposit[IsMainOffice] = FALSE())
+		formatString: \$#,0
+
+	measure 'Branch Change 2022-2026' = [Branch Deposits 2026] - [Branch Deposits 2022]
+		formatString: \$#,0
+
+	measure 'At-Risk Deposits 2026' = CALCULATE(SUM(DepositForecast[Deposits2026]), DepositForecast[AtRisk] = TRUE())
+		formatString: \$#,0
+
+	measure 'At-Risk Forecast 2027' = CALCULATE(SUM(DepositForecast[Forecast2027]), DepositForecast[AtRisk] = TRUE())
+		formatString: \$#,0
+
+	measure 'At-Risk Change %' = CALCULATE(MIN(DepositForecast[ChangePct]), DepositForecast[AtRisk] = TRUE())
+		formatString: 0.0%
+
+	measure 'State Growth % 2022-2026' = IF(NOT (SELECTEDVALUE(DimBranch[State]) IN {"PR","GU","AS","VI","FM","MP","MH","PW"}), [Growth % 2022-2026])
+		formatString: 0.0%
+
+	measure 'Deposit Growth 2026' = CALCULATE([Deposit Growth %], DimYear[Year] = 2026)
+		formatString: 0.0%
+
+	measure 'Unemployment 2025' = CALCULATE([Unemployment %], DimYear[Year] = 2025)
+		formatString: 0.0
+
+	measure 'KPI Deposits 2026' = FORMAT([Deposits 2026] / 1E12, "$#,0.00") & "T"
+
+	measure 'KPI Forecast 2027' = FORMAT([Forecast 2027] / 1E12, "$#,0.00") & "T"
+
+	measure 'KPI Deposits at Risk' = FORMAT([Deposits at Risk] / 1E9, "$#,0.0") & "B"
+
+	measure 'KPI Branches 2026' = FORMAT([Branches 2026], "#,0")
+
+	measure 'KPI Banks 2026' = FORMAT([Banks 2026], "#,0")
+
+	measure 'Deposits $T' = [Total Deposits] / 1E12
+		formatString: \$#,0.00
+
+	measure 'Deposits 2026 $B' = [Deposits 2026] / 1E9
+		formatString: \$#,0.0
+
+	measure 'Change 2022-2026 $B' = [Change 2022-2026] / 1E9
+		formatString: \$#,0.0
+
+	measure 'Branch 2022 $M' = [Branch Deposits 2022] / 1E6
+		formatString: \$#,0.0
+
+	measure 'Branch 2026 $M' = [Branch Deposits 2026] / 1E6
+		formatString: \$#,0.0
+
+	measure 'Branch Change $M' = [Branch Change 2022-2026] / 1E6
+		formatString: \$#,0.0
+
+	measure 'At-Risk 2026 $M' = [At-Risk Deposits 2026] / 1E6
+		formatString: \$#,0.0
+
+	measure 'At-Risk 2027 $M' = [At-Risk Forecast 2027] / 1E6
+		formatString: \$#,0.0
+
+	measure 'At Risk by Owner $B' = [Deposits at Risk by Owner] / 1E9
+		formatString: \$#,0.0
+
+	column x
+		isHidden
+		formatString: 0
+		lineageTag: 11c9ca91-4561-4715-8868-a219c1bce9bb
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [x]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("x", 1)
+
+	annotation PBI_Id = 219c78f1d7a040b190f8a6445bf1d3e0
+

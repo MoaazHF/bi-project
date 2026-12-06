@@ -405,7 +405,7 @@ where [refTable].[UNINUMBR] = ?</property>
                   dataType="System.Int32"
                   description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
                   name="NoMatchBehavior"
-                  typeConverter="LookupNoMatchBehavior">1</property>
+                  typeConverter="LookupNoMatchBehavior">0</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
@@ -447,7 +447,8 @@ where [refTable].[UNINUMBR] = ?</property>
               <inputs>
                 <input
                   refId="Package\DFT - Load DepositForecast\Lookup.Inputs[Lookup Input]"
-                  name="Lookup Input">
+                  name="Lookup Input"
+                  errorRowDisposition="FailComponent">
                   <inputColumns>
                     <inputColumn
                       refId="Package\DFT - Load DepositForecast\Lookup.Inputs[Lookup Input].Columns[UNINUMBR]"
