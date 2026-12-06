@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Load_Forecast"
   DTS:PackageType="5"
-  DTS:VersionBuild="6"
-  DTS:VersionGUID="{05386EFD-CCDD-4AAF-A71C-DCC3E2AC53BF}">
+  DTS:VersionBuild="10"
+  DTS:VersionGUID="{0BAEBA55-5E27-481A-8BB6-C31276B4CB90}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -38,7 +38,7 @@
               DTS:DataType="3"
               DTS:TextQualified="True"
               DTS:ObjectName="UNINUMBR"
-              DTS:DTSID="{3C40F0B7-BFA6-40FF-93C2-2D0E12DD67BF}"
+              DTS:DTSID="{374DA268-FA3E-484E-9494-42063AF78A7B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -47,7 +47,7 @@
               DTS:DataPrecision="18"
               DTS:TextQualified="True"
               DTS:ObjectName="Deposits2026"
-              DTS:DTSID="{FFA47822-BC36-4852-8B99-AC3919E32375}"
+              DTS:DTSID="{66F676C0-7775-4642-91F4-BB0B55179D57}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -56,16 +56,17 @@
               DTS:DataPrecision="18"
               DTS:TextQualified="True"
               DTS:ObjectName="Forecast2027"
-              DTS:DTSID="{BA86573A-CA23-4FE9-95FB-EAE555018C77}"
+              DTS:DTSID="{DD9AE9C4-F491-4FDF-B8CA-5B3AD166352B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
               DTS:ColumnDelimiter="_x002C_"
               DTS:DataType="131"
-              DTS:DataPrecision="18"
+              DTS:DataPrecision="10"
+              DTS:DataScale="4"
               DTS:TextQualified="True"
               DTS:ObjectName="ChangePct"
-              DTS:DTSID="{E2FBBB38-77F7-4ED1-923A-58C063B99CEA}"
+              DTS:DTSID="{2B932AB3-783F-4705-BEAA-8E0E1D6D5990}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -73,7 +74,7 @@
               DTS:DataType="3"
               DTS:TextQualified="True"
               DTS:ObjectName="AtRisk"
-              DTS:DTSID="{AB4B1FBC-7D59-45FB-9ABC-017B7D9B5DE7}"
+              DTS:DTSID="{40147F74-42FC-44EB-89D7-D9CCBAB94EB9}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -107,6 +108,13 @@
                   refId="Package\DFT - Load DepositForecast\AtRiskBit.Inputs[Derived Column Input]"
                   description="Input to the Derived Column Transformation"
                   name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load DepositForecast\AtRiskBit.Inputs[Derived Column Input].Columns[AtRisk]"
+                      cachedDataType="i4"
+                      cachedName="AtRisk"
+                      lineageId="Package\DFT - Load DepositForecast\Flat File Source.Outputs[Flat File Source Output].Columns[AtRisk]" />
+                  </inputColumns>
                   <externalMetadataColumns />
                 </input>
               </inputs>
@@ -117,6 +125,30 @@
                   exclusionGroup="1"
                   name="Derived Column Output"
                   synchronousInputId="Package\DFT - Load DepositForecast\AtRiskBit.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load DepositForecast\AtRiskBit.Outputs[Derived Column Output].Columns[AtRiskBit]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Load DepositForecast\AtRiskBit.Outputs[Derived Column Output].Columns[AtRiskBit]"
+                      name="AtRiskBit"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_BOOL)#{Package\DFT - Load DepositForecast\Flat File Source.Outputs[Flat File Source Output].Columns[AtRisk]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_BOOL)AtRisk</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
                   <externalMetadataColumns />
                 </output>
                 <output
@@ -245,7 +277,8 @@
                       externalMetadataColumnId="Package\DFT - Load DepositForecast\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ChangePct]"
                       lineageId="Package\DFT - Load DepositForecast\Flat File Source.Outputs[Flat File Source Output].Columns[ChangePct]"
                       name="ChangePct"
-                      precision="18"
+                      precision="10"
+                      scale="4"
                       truncationRowDisposition="FailComponent">
                       <properties>
                         <property
@@ -299,7 +332,8 @@
                       refId="Package\DFT - Load DepositForecast\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ChangePct]"
                       dataType="numeric"
                       name="ChangePct"
-                      precision="18" />
+                      precision="10"
+                      scale="4" />
                     <externalMetadataColumn
                       refId="Package\DFT - Load DepositForecast\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AtRisk]"
                       dataType="i4"
@@ -335,13 +369,341 @@
                 </output>
               </outputs>
             </component>
+            <component
+              refId="Package\DFT - Load DepositForecast\Lookup"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT BranchKey, UNINUMBR FROM dbo.DimBranch</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (SELECT BranchKey, UNINUMBR FROM dbo.DimBranch) [refTable]
+where [refTable].[UNINUMBR] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="BranchKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="UNINUMBR" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT - Load DepositForecast\Flat File Source.Outputs[Flat File Source Output].Columns[UNINUMBR]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load DepositForecast\Lookup.Connections[OleDbConnection]"
+                  connectionManagerID="{B82150C3-4446-4040-87CC-F2045AAF78D4}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost_SQLEXPRESS]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load DepositForecast\Lookup.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load DepositForecast\Lookup.Inputs[Lookup Input].Columns[UNINUMBR]"
+                      cachedDataType="i4"
+                      cachedName="UNINUMBR"
+                      lineageId="Package\DFT - Load DepositForecast\Flat File Source.Outputs[Flat File Source Output].Columns[UNINUMBR]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">UNINUMBR</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load DepositForecast\Lookup.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT - Load DepositForecast\Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load DepositForecast\Lookup.Outputs[Lookup Match Output].Columns[BranchKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT - Load DepositForecast\Lookup.Outputs[Lookup Match Output].Columns[BranchKey]"
+                      name="BranchKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">BranchKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load DepositForecast\Lookup.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT - Load DepositForecast\Lookup.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Load DepositForecast\Lookup.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT - Load DepositForecast\Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load DepositForecast\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DepositForecast\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load DepositForecast\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DepositForecast\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Load DepositForecast\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DepositForecast]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Load DepositForecast\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{B82150C3-4446-4040-87CC-F2045AAF78D4}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost_SQLEXPRESS]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Load DepositForecast\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Load DepositForecast\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Deposits2026]"
+                      cachedDataType="numeric"
+                      cachedName="Deposits2026"
+                      cachedPrecision="18"
+                      externalMetadataColumnId="Package\DFT - Load DepositForecast\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Deposits2026]"
+                      lineageId="Package\DFT - Load DepositForecast\Flat File Source.Outputs[Flat File Source Output].Columns[Deposits2026]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DepositForecast\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Forecast2027]"
+                      cachedDataType="numeric"
+                      cachedName="Forecast2027"
+                      cachedPrecision="18"
+                      externalMetadataColumnId="Package\DFT - Load DepositForecast\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Forecast2027]"
+                      lineageId="Package\DFT - Load DepositForecast\Flat File Source.Outputs[Flat File Source Output].Columns[Forecast2027]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DepositForecast\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ChangePct]"
+                      cachedDataType="numeric"
+                      cachedName="ChangePct"
+                      cachedPrecision="10"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\DFT - Load DepositForecast\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ChangePct]"
+                      lineageId="Package\DFT - Load DepositForecast\Flat File Source.Outputs[Flat File Source Output].Columns[ChangePct]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DepositForecast\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[BranchKey]"
+                      cachedDataType="i4"
+                      cachedName="BranchKey"
+                      externalMetadataColumnId="Package\DFT - Load DepositForecast\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BranchKey]"
+                      lineageId="Package\DFT - Load DepositForecast\Lookup.Outputs[Lookup Match Output].Columns[BranchKey]" />
+                    <inputColumn
+                      refId="Package\DFT - Load DepositForecast\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[AtRiskBit]"
+                      cachedDataType="bool"
+                      cachedName="AtRiskBit"
+                      externalMetadataColumnId="Package\DFT - Load DepositForecast\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AtRisk]"
+                      lineageId="Package\DFT - Load DepositForecast\AtRiskBit.Outputs[Derived Column Output].Columns[AtRiskBit]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DepositForecast\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BranchKey]"
+                      dataType="i4"
+                      name="BranchKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DepositForecast\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Deposits2026]"
+                      dataType="numeric"
+                      name="Deposits2026"
+                      precision="18" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DepositForecast\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Forecast2027]"
+                      dataType="numeric"
+                      name="Forecast2027"
+                      precision="18" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DepositForecast\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ChangePct]"
+                      dataType="numeric"
+                      name="ChangePct"
+                      precision="10"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Load DepositForecast\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AtRisk]"
+                      dataType="bool"
+                      name="AtRisk" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Load DepositForecast\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - Load DepositForecast\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Load DepositForecast\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DepositForecast\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Load DepositForecast\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Load DepositForecast\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
           </components>
           <paths>
+            <path
+              refId="Package\DFT - Load DepositForecast.Paths[Derived Column Output]"
+              endId="Package\DFT - Load DepositForecast\Lookup.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\DFT - Load DepositForecast\AtRiskBit.Outputs[Derived Column Output]" />
             <path
               refId="Package\DFT - Load DepositForecast.Paths[Flat File Source Output]"
               endId="Package\DFT - Load DepositForecast\AtRiskBit.Inputs[Derived Column Input]"
               name="Flat File Source Output"
               startId="Package\DFT - Load DepositForecast\Flat File Source.Outputs[Flat File Source Output]" />
+            <path
+              refId="Package\DFT - Load DepositForecast.Paths[Lookup Match Output]"
+              endId="Package\DFT - Load DepositForecast\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT - Load DepositForecast\Lookup.Outputs[Lookup Match Output]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
@@ -434,7 +796,7 @@
     design-time-name="Package\DFT - Load DepositForecast">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="156,42"
           Id="Package\DFT - Load DepositForecast\Flat File Source"
@@ -477,8 +839,122 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <NodeLayout
+          Size="115,42"
+          Id="Package\DFT - Load DepositForecast\Lookup"
+          TopLeft="323,503" />
+        <EdgeLayout
+          Id="Package\DFT - Load DepositForecast.Paths[Derived Column Output]"
+          TopLeft="371,422">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="9.5,81"
+              Start="0,0"
+              End="9.5,73.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,36.5"
+                    Point2="0,40.5"
+                    Point3="4,40.5" />
+                  <mssgle:LineSegment
+                    End="5.5,40.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="5.5,40.5"
+                    Point2="9.5,40.5"
+                    Point3="9.5,44.5" />
+                  <mssgle:LineSegment
+                    End="9.5,73.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="177,42"
+          Id="Package\DFT - Load DepositForecast\OLE DB Destination"
+          TopLeft="327,580" />
+        <EdgeLayout
+          Id="Package\DFT - Load DepositForecast.Paths[Lookup Match Output]"
+          TopLeft="380.5,545">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="35,35"
+              Start="0,0"
+              End="35,27.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.5"
+                    Point2="0,17.5"
+                    Point3="4,17.5" />
+                  <mssgle:LineSegment
+                    End="31,17.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="31,17.5"
+                    Point2="35,17.5"
+                    Point3="35,21.5" />
+                  <mssgle:LineSegment
+                    End="35,27.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-30.69138671875,22.5,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load DepositForecast\Lookup">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Load DepositForecast\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
 </Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>

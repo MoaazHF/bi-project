@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Load_Facts"
   DTS:PackageType="5"
-  DTS:VersionBuild="2"
-  DTS:VersionGUID="{9FCFFBE8-F054-4810-8CE2-8905FD295548}">
+  DTS:VersionBuild="3"
+  DTS:VersionGUID="{12D9ECC3-C9DB-4492-B46E-9189C742C574}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -121,35 +121,47 @@
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="170,42"
+          Size="232,42"
           Id="Package\SQL - Load FactBranchDeposit"
           TopLeft="406,120" />
-        <NodeLayout
-          Size="179,42"
-          Id="Package\SQL - Reject rows with no county"
-          TopLeft="401,216" />
         <NodeLayout
           Size="179,42"
           Id="Package\SQL - Load FactCountyEconomy"
           TopLeft="405,324" />
         <NodeLayout
           Size="179,42"
+          Id="Package\SQL - Reject rows with no county"
+          TopLeft="401,216" />
+        <NodeLayout
+          Size="179,42"
           Id="Package\SQL - Set IsNewBranch and ClosesNextYear"
           TopLeft="405,431" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="490.75,162">
+          TopLeft="522,162">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,54"
+              EndConnector="-31.5,54"
               Start="0,0"
-              End="0,46.5">
+              End="-31.5,46.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,46.5" />
+                    End="0,23" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23"
+                    Point2="0,27"
+                    Point3="-4,27" />
+                  <mssgle:LineSegment
+                    End="-27.5,27" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-27.5,27"
+                    Point2="-31.5,27"
+                    Point3="-31.5,31" />
+                  <mssgle:LineSegment
+                    End="-31.5,46.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
